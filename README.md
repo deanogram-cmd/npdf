@@ -7,8 +7,10 @@
 ## Структура
 
 - `index.html` — весь сайт: разметка, стили, логика и переводы.
-- `vendor/` — библиотеки (pdf-lib 1.17.1, pdf.js 3.11.174, JSZip 3.10.1, heic2any 0.0.4, libheif-js 1.23.5) с их лицензиями.
+- `vendor/` — библиотеки (pdf-lib 1.17.1, pdf.js 3.11.174, JSZip 3.10.1, heic2any 0.0.4, libheif-js 1.23.5, docx-preview 0.4.1, SheetJS 0.18.5, fontkit 1.1.1, qpdf-wasm 0.3.1) с их лицензиями.
 - `fonts/` — шрифт Onest (латиница и кириллица).
+- `office.js` — Word → PDF, Excel → PDF, PDF → Word и пароль на PDF. Загружается только когда открыт один из этих инструментов.
+- `fonts/doc/` — шрифты Liberation и Carlito (замена Times New Roman, Arial, Courier New и Calibri) для Word/Excel → PDF.
 - `sw.js` — офлайн-режим: после первого визита сайт открывается и работает без интернета.
 - `manifest.webmanifest`, `icons/` — значок для установки сайта на телефон («На экран Домой»).
 - `_headers` — настройки кэша для Cloudflare Pages.
@@ -28,3 +30,7 @@ python3 -m http.server 8000
 ## Хостинг
 
 Cloudflare Pages, без шага сборки: корень репозитория публикуется как есть.
+
+## Тестовая версия
+
+Ветка `beta` публикуется на https://beta.npdfuz.pages.dev (поисковики её не индексируют). Когда всё устроит, ветку `beta` вливают в `main`, и изменения появляются на основном сайте.
