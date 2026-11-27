@@ -1205,8 +1205,7 @@ const SKIP = "textarea,script,style,.otext,.fx,.name,.result .name,[data-notr]";
 const tr = t => LANG==="ru" ? toRu(t) : LANG==="uzc" ? toCyrUI(t) : t;
 function trText(n){
   const p=n.parentElement; if(!p || (p.closest(SKIP) && !p.closest(".empty"))) return;
-  if(!/[A-Za-z]/.test(n.nodeValue)) return;
-  if(!ORIG.has(n)) ORIG.set(n,n.nodeValue);
+  if(!ORIG.has(n)){ if(!/[A-Za-z]/.test(n.nodeValue)) return; ORIG.set(n,n.nodeValue); }
   const v=tr(ORIG.get(n)); if(v!==n.nodeValue) n.nodeValue=v;
 }
 function trEl(el){
