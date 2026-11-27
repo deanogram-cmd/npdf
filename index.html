@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NPDF — PDF birlashtirish, siqish, ajratish | Bepul va cheklovsiz</title>
+<meta name="description" content="NPDF: PDF fayllarni bepul va cheklovsiz birlashtirish, ajratish, siqish, rasmga aylantirish, rasmdan PDF yaratish, HEIC ni JPG ga aylantirish, suv belgisi va sahifa raqami qo'yish, matnni yangi o'zbek alifbosiga va kirillga o'girish, imlo tuzatish, KML dan SHP ga aylantirish. Fayllar internetga yuklanmaydi.">
+<meta name="keywords" content="pdf birlashtirish, pdf siqish, pdf ajratish, rasmdan pdf, pdf to jpg, jpg to pdf, heic to jpg, heic jpg, bepul pdf, NPDF, pdf uzbek, yangi alifbo, lotin kirill, krill lotin, imlo tekshirish, kml to shp">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NPDF — bepul va cheklovsiz PDF vositalari">
+<meta property="og:description" content="PDF birlashtirish, siqish, ajratish va rasmga aylantirish. Ro'yxatdan o'tish va to'lov yo'q.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 52'%3E%3Cpath d='M3 3h26l12 12v34H3z' fill='%232343D8'/%3E%3Cpath d='M29 3v12h12' fill='%23E1E6FC'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NPDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uz","offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},"description":"Bepul va cheklovsiz onlayn PDF vositalari: birlashtirish, ajratish, siqish, PDFdan rasm, rasmdan PDF, suv belgisi, sahifa raqamlari."}</script>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+@font-face{font-family:"Onest";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+011E-011F,U+015E-015F}
+@font-face{font-family:"Onest";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/onest-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+011E-011F,U+015E-015F}
+@font-face{font-family:"Onest";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+011E-011F,U+015E-015F}
+@font-face{font-family:"Onest";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/onest-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+011E-011F,U+015E-015F}
+@font-face{font-family:"Onest";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+0492-0493,U+049A-049B,U+04B2-04B3,U+040E,U+045E}
+@font-face{font-family:"Onest";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+0492-0493,U+049A-049B,U+04B2-04B3,U+040E,U+045E}
+@font-face{font-family:"Onest";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+0492-0493,U+049A-049B,U+04B2-04B3,U+040E,U+045E}
+@font-face{font-family:"Onest";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/onest-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+0492-0493,U+049A-049B,U+04B2-04B3,U+040E,U+045E}
+</style>
+<style>
+/* Layout: calm light app. Compact top bar, tool list on the left, one workspace on the right. Fits one screen on desktop; inner areas scroll if content is long. */
+:root{
+  color-scheme:light;
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface2:#F8F9FB; --sunk:#F1F3F6; --line:#E2E5EA; --line2:#D3D8DF;
+  --fg:#1C2128; --muted:#606873; --paper:#FFFFFF;
+  --accent:#2343D8; --accent-h:#1B36B3; --accent-ink:#FFFFFF; --accent-soft:#EDF0FD; --accent-2:#2343D8; --accent-3:#2343D8;
+  --ok:#0B7A55; --ok-soft:#E7F5EF; --err:#B42318; --err-soft:#FDEDEC;
+  --f-display:"Onest","Segoe UI",system-ui,sans-serif;
+  --f-body:"Onest","Segoe UI",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --top:56px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;overflow-x:hidden}
+::selection{background:var(--accent-soft)}
+
+.app{min-height:100vh;display:flex;flex-direction:column}
+/* top bar */
+.top{height:var(--top);flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 max(20px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.01em;color:var(--fg);text-decoration:none}
+.logo i{width:24px;height:29px;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 52'%3E%3Cpath d='M3 3h26l12 12v34H3z' fill='%232343D8'/%3E%3Cpath d='M29 3v12h12' fill='%23C9D2FA'/%3E%3C/svg%3E") center/contain no-repeat}
+.logo small{font-weight:400;font-size:13px;color:var(--muted);margin-left:4px}
+.topr{display:flex;align-items:center;gap:10px}
+.chip{font-size:13px;color:var(--ok);background:var(--ok-soft);padding:5px 11px;border-radius:999px;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.chip b{width:7px;height:7px;border-radius:50%;background:var(--ok);display:block}
+
+/* main layout */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;padding:16px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));max-width:1440px;width:100%;margin:0 auto}
+.groups{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 10px;align-self:start}
+.group{display:flex;flex-direction:column;gap:2px;min-width:0}
+.glabel{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:0 10px 4px}
+.gtools{display:flex;flex-direction:column;gap:2px}
+.tool{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;color:var(--fg);transition:background .15s,color .15s}
+.tool:hover{background:var(--sunk)}
+.tool:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tool svg{flex:none;width:20px;height:20px;color:var(--muted)}
+.tool b{display:block;font-weight:500;font-size:14.5px}
+.tool small{display:none}
+.tool[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.tool[aria-pressed="true"] b{font-weight:600}
+.tool[aria-pressed="true"] svg{color:var(--accent)}
+
+/* workspace */
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.phead{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px;flex:none}
+.phead h2,.phead h1{font-weight:700;font-size:21px;margin:0;letter-spacing:-.01em}
+.phead p{margin:0;color:var(--muted);font-size:14px;max-width:80ch}
+.pbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.files{padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:auto}
+.side{padding:20px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px;background:var(--surface2);overflow:auto}
+.drop{border-radius:12px;padding:40px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;background:var(--surface2);border:1.5px dashed var(--line2);transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drop.small{padding:12px;flex-direction:row;justify-content:center;gap:10px}
+.drop svg{color:var(--accent)}
+.drop strong{font-weight:600;font-size:16px}
+.drop span{color:var(--muted);font-size:13.5px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border-radius:9px;font-weight:500;font-size:14px;border:1px solid var(--line2);background:var(--surface);color:var(--fg);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.primary{width:100%;padding:12px 18px;font-size:15px;font-weight:600;border:0;color:var(--accent-ink);background:var(--accent)}
+.btn.primary:not([disabled]):hover{background:var(--accent-h);color:var(--accent-ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent);padding:6px 8px}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.row:hover{border-color:var(--line2)}
+.row .num{font-size:13px;color:var(--muted);width:20px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.row .thumbsm{width:36px;height:46px;border-radius:4px;background:var(--sunk);border:1px solid var(--line);flex:none;object-fit:cover}
+.row .meta{flex:1;min-width:0}
+.row .name{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.iconbtn{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);transition:background .15s,color .15s}
+.iconbtn:hover{background:var(--sunk);color:var(--fg)}
+.iconbtn:focus-visible{outline:2px solid var(--accent)}
+.iconbtn[disabled]{opacity:.3;cursor:default;background:none}
+.iconbtn.done{color:var(--ok)}
+.single{display:flex;gap:16px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap;background:var(--surface)}
+.single img,.single .ph{width:72px;height:94px;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:4px;flex:none}
+.single .meta{flex:1;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+.pg{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.pg:hover{border-color:var(--line2)}
+.pg .box{aspect-ratio:1;max-width:100%;background:var(--sunk);border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.pg .box img{max-width:76%;max-height:76%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);transition:transform .25s}
+.pg .bar{display:flex;justify-content:space-between;align-items:center}
+.pg .bar span{font-size:12.5px;color:var(--muted)}
+.pg .acts{display:flex;justify-content:space-between}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.flabel{font-size:13.5px;font-weight:600}
+.field small{color:var(--muted);font-size:12.5px}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--fg);width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt input{margin-top:3px;accent-color:var(--accent)}
+.opt b{display:block;font-weight:600;font-size:14px}
+.opt small{display:block;color:var(--muted);font-size:12.5px}
+.note{font-size:13px;color:var(--muted);border-left:2px solid var(--line2);padding-left:10px;margin:0}
+.status{display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:9px;font-size:13.5px}
+.msg.err{background:var(--err-soft);color:var(--err)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.msg.info{background:var(--sunk);color:var(--fg)}
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog i{display:block;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--accent),transparent) no-repeat,var(--line);background-size:40% 100%,100% 100%;animation:load 1.1s linear infinite}
+@keyframes load{from{background-position:-50% 0,0 0}to{background-position:150% 0,0 0}}
+.result{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--ok-soft);border:1px solid #BFE3D3}
+.result .name{font-weight:600;word-break:break-all}
+.result .sub{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13.5px;margin:0}
+.samp{align-self:center}
+/* text + map tools */
+.tx{display:flex;flex-direction:column;gap:12px}
+.txbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.txbtns{display:flex;gap:6px;flex-wrap:wrap}
+.hint{font-weight:400;color:var(--muted)}
+.sampletag{align-self:flex-start;font-size:12.5px;color:var(--ok);background:var(--ok-soft);padding:3px 10px;border-radius:999px}
+textarea{font-size:15px;line-height:1.6;min-height:150px;resize:vertical;padding:12px 14px}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.out{border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;min-width:0}
+.ohead{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-bottom:1px solid var(--line)}
+.ohead b{font-size:14px}
+.grow{flex:1}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.otext{padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:130px;max-height:320px;overflow:auto;line-height:1.65}
+.otext mark{background:#FFF3C4;color:inherit;border-radius:3px;padding:0 1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.fx{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.fx s{opacity:.6;color:var(--err)}
+.fixes{display:flex;flex-direction:column;gap:8px}
+.kmap{flex:1 1 260px;width:100%;max-width:420px;height:auto;background:#EEF3F8;border-radius:10px;border:1px solid var(--line)}
+.kpg{fill:rgba(35,67,216,.14);stroke:var(--accent);stroke-width:1.5}
+.kln{fill:none;stroke:#C2410C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kpt{fill:var(--ok);stroke:#fff;stroke-width:1.5}
+footer{flex:none;display:flex;flex-direction:column;gap:8px;padding:0 max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));max-width:1440px;width:100%;margin:0 auto}
+.fcards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fcard{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 16px;min-width:0}
+.fcard svg{flex:none;color:var(--accent)}
+.fct{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.fct b{font-weight:600;font-size:14px}
+.fct span{color:var(--muted);font-size:13px}
+.fcard .btn{flex:none;text-decoration:none}
+.btn.primary-s{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary-s:hover{background:var(--accent-h);color:var(--accent-ink)}
+.fline{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px}
+.langs{display:inline-flex;border:1px solid var(--line2);border-radius:9px;padding:2px;gap:2px;background:var(--surface)}
+.langs button{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:4px 10px;border-radius:7px;color:var(--muted)}
+.langs button:hover{color:var(--fg)}
+.langs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.langs button:focus-visible{outline:2px solid var(--accent)}
+
+/* desktop: everything fits one screen, inner areas scroll */
+@media (min-width:861px) and (min-height:600px){
+  .app{height:100vh;height:100dvh}
+  .main{overflow:hidden}
+  .groups{max-height:100%;overflow:auto}
+}
+@media (max-width:1100px){ .pbody{grid-template-columns:minmax(0,1fr) 270px} .main{grid-template-columns:220px minmax(0,1fr)} }
+@media (max-width:860px){
+  .main{grid-template-columns:minmax(0,1fr);padding:12px 16px;gap:12px}
+  .groups{flex-direction:row;flex-wrap:wrap;padding:8px;gap:6px;border-radius:12px}
+  .group,.gtools{display:contents}
+  .glabel{display:none}
+  .tool{padding:6px 10px;white-space:nowrap;border:1px solid var(--line);font-size:14px}
+  .tool b{font-size:14px}
+  .tool svg{width:17px;height:17px}
+  .pbody{grid-template-columns:minmax(0,1fr)} .side{border-left:0;border-top:1px solid var(--line)}
+  .top{padding:0 16px} .logo small{display:none} footer{padding-left:16px;padding-right:16px}
+}
+@media (max-width:640px){ .chip{display:none} .fcards{grid-template-columns:minmax(0,1fr);gap:10px} .fcard{flex-wrap:wrap} .fct{flex-basis:calc(100% - 40px)} .fcard .btn{margin-left:32px} .outs{grid-template-columns:minmax(0,1fr)} .phead,.files,.side{padding:14px 16px} .chip{font-size:12px} }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="logo" href="./"><i aria-hidden="true"></i>NPDF<small>PDF va rasm vositalari</small></a>
+    <div class="topr"><span class="chip"><b></b>Fayllar qurilmadan chiqmaydi</span>
+      <div class="langs" id="langs" role="group" aria-label="Til"><button type="button" data-lang="uz" data-notr lang="uz">O'zb</button><button type="button" data-lang="uzc" data-notr lang="uz-Cyrl">Ўзб</button><button type="button" data-lang="ru" data-notr lang="ru">Рус</button></div></div>
+  </header>
+
+  <div class="main">
+    <nav class="groups" id="groups" aria-label="Vositalar"></nav>
+
+    <section class="panel" id="panel" aria-live="polite">
+      <div class="phead"><h1 id="ttitle"></h1><p id="tdesc"></p></div>
+      <div class="pbody">
+        <div class="files" id="files"></div>
+        <div class="side">
+          <div id="opts" class="opts" style="gap:16px"></div>
+          <button class="btn primary" id="run" type="button"></button>
+          <div class="status" id="status"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="fcards">
+      <div class="fcard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg>
+        <div class="fct"><b>Savollar va takliflar</b><span>Telegram orqali yozing, javob beramiz.</span></div>
+        <a class="btn sm" id="tg-link" href="#" target="_blank" rel="noopener">Telegram'da yozish</a></div>
+      <div class="fcard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <div class="fct"><b>Saytni qo'llab-quvvatlash!</b><span>NPDF bepul. Uning ishlashiga yordam bering.</span></div>
+        <a class="btn sm primary-s" id="donate-link" href="#" target="_blank" rel="noopener">Qo'llab-quvvatlash</a></div>
+    </div>
+    <div class="fline"><span>NPDF · Bepul, ro'yxatdan o'tmasdan va cheklovsiz. Hamma ish brauzerda bajariladi.</span><span>A4 = 210 × 297 mm</span></div>
+  </footer>
+</div>
+<input type="file" id="picker" hidden>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script>
+(function(){
+const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+try { pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js"; } catch(e){}
+
+const I = {
+  merge:'<path d="M4 3h6v8H4zM14 3h6v8h-6zM7 11v2a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-2M12 16v5M9.5 18.5 12 21l2.5-2.5"/>',
+  split:'<path d="M6 3h12v7H6zM6 14h12v7H6zM3 12h3M18 12h3M9 12h1.5M13.5 12H15"/>',
+  organize:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13v7M13 16.5h7"/>',
+  img2pdf:'<path d="M3 5h12v12H3zM3 14l4-4 3 3 2-2 3 3M17 8h4v13H8v-4"/>',
+  pdf2img:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 17l3-3 2 2 2-2 2 2"/>',
+  compress:'<path d="M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3M4 12h16"/>',
+  watermark:'<path d="M5 3h10l4 4v14H5zM8 16l8-8M9.5 9.5h.01"/>',
+  numbers:'<path d="M5 3h14v18H5zM10 17h4M12 15v4"/>',
+  alifbo:'<path d="M3 19 8 5l5 14M5 14h6M15 8h6M15 12h6M15 16h4"/>',
+  kml:'<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+  heic:'<path d="M3 4h18v11H3zM3 12l5-4 4 3 3-2 6 4M16 7.5h.01M12 18v3M9.5 19l2.5 2 2.5-2"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>', down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>', left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>',
+  rl:'<path d="M4 9a8 8 0 1 1 2 7"/><path d="M4 4v5h5"/>', rr:'<path d="M20 9a8 8 0 1 0-2 7"/><path d="M20 4v5h-5"/>'
+};
+const ic = (k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+const TOOLS = {
+  merge:{n:"Birlashtirish", s:"Bir nechta PDFni bittaga", t:"PDF birlashtirish", d:"Bir nechta PDF faylni bitta faylga yig'ing. Tartibini o'q tugmalari bilan o'zgartiring.", kind:"pdf", multi:true, run:"Birlashtirish"},
+  split:{n:"Ajratish", s:"Kerakli sahifalarni olish", t:"PDF ajratish", d:"Kerakli sahifalarni alohida faylga oling yoki har bir sahifani alohida saqlang.", kind:"pdf", run:"Ajratish"},
+  organize:{n:"Sahifalarni tartiblash", s:"Burish, o'chirish, joylash", t:"Sahifalarni tartiblash", d:"Sahifalarni aylantiring, keraksizlarini o'chiring yoki joyini almashtiring.", kind:"pdf", run:"Saqlash"},
+  img2pdf:{n:"Rasmdan PDF", s:"JPG, PNG, WEBP → PDF", t:"Rasmdan PDF", d:"Rasmlarni (masalan, telefon bilan olingan hujjat suratlari) bitta PDF faylga aylantiring.", kind:"img", multi:true, run:"PDF yaratish"},
+  heic:{n:"HEIC → JPG", s:"iPhone suratlarini JPG ga", t:"HEIC dan JPG ga", d:"iPhone va iPad suratlarini (HEIC, HEIF) hamma joyda ochiladigan JPG formatiga aylantiring. Bir nechta fayl bo'lsa, ZIP arxivda beriladi.", kind:"heic", multi:true, run:"JPG ga aylantirish"},
+  pdf2img:{n:"PDFdan rasm", s:"Har sahifa → JPG yoki PNG", t:"PDFdan rasm", d:"Har bir sahifani rasmga aylantiring. Bir nechta sahifa bo'lsa, ZIP arxivda beriladi.", kind:"pdf", run:"Rasmga aylantirish"},
+  compress:{n:"Siqish", s:"Fayl hajmini kamaytirish", t:"PDF siqish", d:"Fayl hajmini kichraytiring. Ayniqsa skanerlangan hujjatlar va rasmli PDFlar uchun foydali.", kind:"pdf", run:"Siqish"},
+  watermark:{n:"Suv belgisi", s:"Sahifalarga yozuv qo'shish", t:"Suv belgisi qo'shish", d:"Har bir sahifaga shaffof yozuv qo'ying, masalan MAXFIY yoki kompaniya nomi.", kind:"pdf", run:"Suv belgisi qo'shish"},
+  numbers:{n:"Sahifa raqamlari", s:"Har sahifaga raqam", t:"Sahifa raqamlari", d:"Har bir sahifaga tartib raqamini qo'ying.", kind:"pdf", run:"Raqam qo'yish"},
+  alifbo:{n:"Yangi alifbo", s:"Ş Ç Ö Ğ · kirill · imlo", t:"Yangi alifbo, kirill va imlo", d:"Matnni bir vaqtning o'zida yangi o'zbek alifbosiga va kirillga o'giradi hamda imlo xatolarini tuzatadi. Eski lotin yoki kirill matn qabul qilinadi.", kind:"text", run:""},
+  kml:{n:"KML → SHP", s:"Xarita fayllarini aylantirish", t:"KML dan SHP ga", d:"Google Earth KML yoki KMZ faylini GIS dasturlari (QGIS, ArcGIS) uchun shape-fayllarga aylantiring.", kind:"kml", run:"SHP ga aylantirish"}
+};
+const GROUPS = [["Tartib",["merge","split","organize"]],["Konvertatsiya",["img2pdf","pdf2img","heic"]],["Tahrir",["compress","watermark","numbers"]],["Matn va xarita",["alifbo","kml"]]];
+
+const S = { tool:"merge", files:[], org:null, result:null, busy:false, msgs:[], tx:{in:"",sample:true,spell:true,out:"",cyr:"",ch:[],pn:0,prev:null}, hasAI:false };
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = b=> b<1024 ? b+" B" : b<1048576 ? Math.round(b/1024)+" KB" : (b/1048576).toFixed(b<10485760?2:1)+" MB";
+const base = n=> (n||"fayl").replace(/\.[^.]+$/,"").replace(/[\\/:*?"<>|]+/g,"_").slice(0,80) || "fayl";
+let uid=0;
+
+/* ---------- picker ---------- */
+function renderGroups(){
+  $("#groups").innerHTML = GROUPS.map(([g,ks])=>`<div class="group"><div class="glabel">${g}</div><div class="gtools">${
+    ks.map(k=>`<button class="tool" type="button" data-tool="${k}" aria-pressed="${S.tool===k}">${ic(k)}<span><b>${TOOLS[k].n}</b><small>${TOOLS[k].s}</small></span></button>`).join("")
+  }</div></div>`).join("");
+}
+$("#groups").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tool]"); if(!b||S.busy) return;
+  const k=b.dataset.tool; if(k===S.tool) return;
+  const T=TOOLS[k];
+  S.files = S.files.filter(f=>f.kind===T.kind);
+  if(!T.multi) S.files = S.files.slice(0,1);
+  S.tool=k; S.result=null; S.msgs=[]; S.org=null;
+  renderGroups(); renderTool();
+  const pn=$("#panel"); pn.classList.remove("enter"); void pn.offsetWidth; pn.classList.add("enter");
+  if(k==="organize" && S.files[0]) initOrg();
+});
+
+/* ---------- options ---------- */
+function optsHTML(k){
+  switch(k){
+    case "merge": return `<p class="note">Kamida 2 ta PDF qo'shing. Fayllar ro'yxatdagi tartibda birlashtiriladi.</p>`;
+    case "split": return `<div class="field"><span class="flabel">Usul</span>
+      <label class="opt"><input type="radio" name="spmode" id="sp-range-mode" value="range" checked><span><b>Tanlangan sahifalar</b><small>Bitta yangi PDF faylga</small></span></label>
+      <label class="opt"><input type="radio" name="spmode" id="sp-each-mode" value="each"><span><b>Har bir sahifa alohida</b><small>ZIP arxivda beriladi</small></span></label></div>
+      <div class="field"><label for="sp-range">Sahifalar</label><input type="text" id="sp-range" placeholder="1-3, 5, 8-10" value="1-2"><small>Vergul bilan ajrating. "5-" = 5-sahifadan oxirigacha.</small></div>`;
+    case "organize": return `<div class="field"><span class="flabel">Hamma sahifalar</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-org="rotall">${ic("rr",16)} 90° burish</button><button class="btn" type="button" data-org="reset">Asliga qaytarish</button></div></div>
+      <p class="note">Har sahifa ostidagi tugmalar bilan burish, surish va o'chirish mumkin.</p>`;
+    case "img2pdf": return `<div class="field"><label for="ip-size">Sahifa o'lchami</label><select id="ip-size"><option value="a4">A4 (210 × 297 mm)</option><option value="fit">Rasm o'lchamida</option></select></div>
+      <div class="field"><label for="ip-margin">Chetdan bo'sh joy</label><select id="ip-margin"><option value="0">Yo'q</option><option value="20" selected>Kichik (7 mm)</option><option value="40">Katta (14 mm)</option></select></div>
+      <p class="note">A4 tanlanganda sahifa yo'nalishi (tik yoki yotiq) rasmga qarab avtomatik tanlanadi.</p>`;
+    case "heic": return `<div class="field"><label for="hc-q">JPG sifati</label><select id="hc-q"><option value="0.95">Yuqori · 95%</option><option value="0.85" selected>Tavsiya etiladi · 85%</option><option value="0.7">Kichik hajm · 70%</option></select></div>
+      <p class="note">Bir nechta fayl tanlasangiz, hammasi bitta ZIP arxivga yig'iladi. Suratdagi joylashuv va kamera ma'lumotlari (EXIF) JPG ga o'tmaydi.</p>`;
+    case "pdf2img": return `<div class="field"><label for="pi-fmt">Format</label><select id="pi-fmt"><option value="jpg">JPG (kichik hajm)</option><option value="png">PNG (sifat yo'qolmaydi)</option></select></div>
+      <div class="field"><label for="pi-dpi">Aniqlik</label><select id="pi-dpi"><option value="72">72 DPI · ekran uchun</option><option value="150" selected>150 DPI · standart</option><option value="300">300 DPI · chop etish uchun</option></select></div>`;
+    case "compress": return `<div class="field"><span class="flabel">Siqish darajasi</span>
+      <label class="opt"><input type="radio" name="cplev" id="cp-hi" value="hi"><span><b>Kuchli</b><small>Eng kichik hajm, sifat pastroq</small></span></label>
+      <label class="opt"><input type="radio" name="cplev" id="cp-mid" value="mid" checked><span><b>Tavsiya etiladi</b><small>Hajm va sifat muvozanati</small></span></label>
+      <label class="opt"><input type="radio" name="cplev" id="cp-lo" value="lo"><span><b>Yengil</b><small>Sifat yuqori, hajm kamroq kamayadi</small></span></label></div>
+      <p class="note">Siqishda sahifalar rasmga aylantiriladi, shuning uchun matnni belgilab yoki qidirib bo'lmaydi.</p>`;
+    case "watermark": return `<div class="field"><label for="wm-text">Yozuv</label><input type="text" id="wm-text" value="MAXFIY" maxlength="60"></div>
+      <div class="field"><label for="wm-size">O'lchami</label><select id="wm-size"><option value="36">Kichik</option><option value="64" selected>O'rta</option><option value="96">Katta</option></select></div>
+      <div class="field"><label for="wm-angle">Joylashuvi</label><select id="wm-angle"><option value="45">Diagonal</option><option value="0">Gorizontal</option></select></div>
+      <div class="field"><label for="wm-color">Rangi</label><select id="wm-color"><option value="#6B7280">Kulrang</option><option value="#C62828">Qizil</option><option value="#1E40AF">Ko'k</option></select></div>
+      <div class="field"><label for="wm-op">Shaffoflik: <span id="wm-opv">25%</span></label><input type="range" id="wm-op" min="8" max="70" value="25"></div>`;
+    case "numbers": return `<div class="field"><label for="nm-pos">Joylashuvi</label><select id="nm-pos"><option value="bc">Pastda, o'rtada</option><option value="br">Pastda, o'ngda</option><option value="bl">Pastda, chapda</option><option value="tr">Tepada, o'ngda</option><option value="tc">Tepada, o'rtada</option></select></div>
+      <div class="field"><label for="nm-fmt">Ko'rinishi</label><select id="nm-fmt"><option value="n">1</option><option value="nN">1 / 12</option><option value="p">Sahifa 1</option><option value="d">- 1 -</option></select></div>
+      <div class="field"><label for="nm-start">Boshlang'ich raqam</label><input type="number" id="nm-start" value="1" min="0" step="1"></div>
+      <div class="field"><label for="nm-size">Shrift o'lchami</label><select id="nm-size"><option value="9">9 pt</option><option value="11" selected>11 pt</option><option value="14">14 pt</option></select></div>`;
+    case "alifbo": return `<label class="opt"><input type="checkbox" id="tx-spell" ${S.tx.spell===false?"":"checked"}><span><b>Imlo xatolarini to'g'rilash</b><small>Ko'p uchraydigan xatolar, tinish belgilari, ortiqcha bo'shliqlar va gap boshidagi bosh harf</small></span></label>
+      <div class="field" id="tx-ai-wrap" ${S.hasAI?"":"hidden"}><button class="btn" type="button" data-act="txai" style="width:100%">✦ AI bilan chuqur tekshirish</button><small>Hamma imlo va grammatik xatolarni topadi. Bu tugma bosilganda matn Claude'ga yuboriladi.</small></div>
+      <p class="note">Yangi alifbo: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Qonun 2027-yil 22-aprelda kuchga kiradi.</p>`;
+    case "kml": return `<div class="field"><span class="flabel">Natija</span><p class="note">Nuqtalar, chiziqlar va poligonlar alohida shape-faylga yoziladi. Har biri .shp, .shx, .dbf, .prj va .cpg fayllaridan iborat, hammasi bitta ZIP arxivda.</p></div>
+      <p class="note">Koordinatalar tizimi: WGS 84 (EPSG:4326). Atributlar: NAME, DESCR, FOLDER va KML'dagi qo'shimcha maydonlar. KMZ fayllar ham qabul qilinadi.</p>`;
+  }
+  return "";
+}
+
+function renderTool(){
+  const T=TOOLS[S.tool];
+  $("#ttitle").textContent=T.t; $("#tdesc").textContent=T.d;
+  $("#opts").innerHTML=optsHTML(S.tool);
+  const p=$("#picker"); p.multiple=!!T.multi;
+  p.accept = ({img:"image/jpeg,image/png,image/webp,image/gif,image/bmp",pdf:".pdf,application/pdf",kml:".kml,.kmz",text:".txt,.docx,text/plain",heic:".heic,.heif,image/heic,image/heif,image/heic-sequence,image/heif-sequence"})[T.kind];
+  $("#run").hidden = T.kind==="text";
+  const wo=$("#wm-op"); if(wo) wo.addEventListener("input",()=>$("#wm-opv").textContent=wo.value+"%");
+  renderFiles(); renderStatus();
+}
+
+/* ---------- files area ---------- */
+function dropHTML(small){
+  const T=TOOLS[S.tool], hc=T.kind==="heic", img=T.kind==="img"||hc;
+  if(small) return `<div class="drop small" data-act="pick" tabindex="0" role="button">${ic("up",18)}<strong>Yana ${img?"rasm":"fayl"} qo'shish</strong><span>yoki shu yerga tashlang</span></div>`;
+  return `<div class="drop" data-act="pick" tabindex="0" role="button">${ic(hc?"heic":img?"img2pdf":"pdf2img",34)}
+    <strong>${hc?"HEIC suratlarni tanlang":img?"Rasmlarni tanlang":(T.multi?"PDF fayllarni tanlang":"PDF faylni tanlang")}</strong>
+    <span>yoki shu yerga sudrab tashlang</span></div>
+    ${hc?"":`<button class="btn ghost samp" type="button" data-act="sample">Namuna fayl bilan sinab ko'rish</button>`}`;
+}
+function renderFiles(){
+  const T=TOOLS[S.tool], box=$("#files"); const F=S.files;
+  if(T.kind==="text"){ renderText(); updRun(); return; }
+  if(!F.length){ box.innerHTML=dropHTML(false); updRun(); return; }
+  if(T.multi){
+    box.innerHTML = `<div class="list">${F.map((f,i)=>`<div class="row">
+      <span class="num">${i+1}</span>
+      ${f.kind==="img"?`<img class="thumbsm" src="${f.url}" alt="">`:f.kind==="heic"?`<span class="thumbsm" style="display:grid;place-items:center;font:600 10px var(--f-mono);color:var(--accent)">HEIC</span>`:(f.thumb?`<img class="thumbsm" src="${f.thumb}" alt="" style="object-fit:contain;background:#fff">`:`<span class="thumbsm"></span>`)}
+      <div class="meta"><div class="name" title="${esc(f.name)}">${esc(f.name)}</div><div class="sub">${fmt(f.size)}${f.pages?` · ${f.pages} sahifa`:""}</div></div>
+      <button class="iconbtn" type="button" data-act="up" data-i="${i}" aria-label="Yuqoriga" ${i===0?"disabled":""}>${ic("up",16)}</button>
+      <button class="iconbtn" type="button" data-act="down" data-i="${i}" aria-label="Pastga" ${i===F.length-1?"disabled":""}>${ic("down",16)}</button>
+      <button class="iconbtn" type="button" data-act="rm" data-i="${i}" aria-label="Olib tashlash">${ic("x",16)}</button>
+    </div>`).join("")}</div>${dropHTML(true)}`;
+  } else {
+    const f=F[0];
+    let html=`<div class="single">${f.map?f.map:f.thumb?`<img src="${f.thumb}" alt="1-sahifa">`:`<span class="ph"></span>`}
+      <div class="meta"><div class="name" style="font-weight:600;word-break:break-all">${esc(f.name)}</div><div class="sub" style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">${f.sub||fmt(f.size)+" · "+f.pages+" sahifa"}</div></div>
+      <button class="btn" type="button" data-act="pick">Boshqa fayl</button></div>`;
+    if(S.tool==="organize" && S.org){
+      html += `<div class="grid">${S.org.pages.map((p,i)=>`<div class="pg">
+        <div class="box"><img data-src="${p.src}" src="${S.org.thumbs[p.src]||""}" alt="Sahifa ${p.src+1}" style="transform:rotate(${p.rot}deg)${S.org.thumbs[p.src]?"":";visibility:hidden"}"></div>
+        <div class="bar"><span>${i+1}${p.src!==i?` (asli ${p.src+1})`:""}</span><span>${p.rot?p.rot+"°":""}</span></div>
+        <div class="acts">
+          <button class="iconbtn" type="button" data-pg="left" data-i="${i}" aria-label="Chapga surish" ${i===0?"disabled":""}>${ic("left",16)}</button>
+          <button class="iconbtn" type="button" data-pg="rl" data-i="${i}" aria-label="Chapga burish">${ic("rl",16)}</button>
+          <button class="iconbtn" type="button" data-pg="rr" data-i="${i}" aria-label="O'ngga burish">${ic("rr",16)}</button>
+          <button class="iconbtn" type="button" data-pg="rm" data-i="${i}" aria-label="O'chirish">${ic("x",16)}</button>
+          <button class="iconbtn" type="button" data-pg="right" data-i="${i}" aria-label="O'ngga surish" ${i===S.org.pages.length-1?"disabled":""}>${ic("right",16)}</button>
+        </div></div>`).join("")}</div>`;
+      if(!S.org.pages.length) html+=`<p class="empty">Hamma sahifalar o'chirildi. "Asliga qaytarish" tugmasini bosing.</p>`;
+    }
+    box.innerHTML=html;
+  }
+  updRun();
+}
+function updRun(){
+  const T=TOOLS[S.tool], b=$("#run");
+  b.textContent = S.busy ? "Ishlanmoqda…" : T.run;
+  let ok = S.files.length >= (S.tool==="merge"?2:1);
+  if(S.tool==="organize" && (!S.org || !S.org.pages.length)) ok=false;
+  b.disabled = S.busy || !ok;
+}
+function renderStatus(){
+  if(TOOLS[S.tool].kind==="text") return renderTextStatus();
+  const st=$("#status"); let h="";
+  if(S.progress) h+=`<div class="msg info prog"><span>${esc(S.progress)}</span><i></i></div>`;
+  for(const m of S.msgs) h+=`<div class="msg ${m.t}">${esc(m.x)}</div>`;
+  if(S.result){
+    const r=S.result;
+    h+=`<div class="result"><div><div class="name">${esc(r.name)}</div><div class="sub">${fmt(r.blob.size)}${r.note?" · "+esc(r.note):""}</div></div>
+      <button class="btn primary" type="button" data-act="save" style="padding:10px 14px">Yuklab olish</button></div>`;
+  }
+  if(!h) h=`<p class="empty">${S.files.length?"Sozlamalarni tanlang va tugmani bosing.":"Avval fayl qo'shing."}</p>`;
+  st.innerHTML=h;
+}
+function say(t,x){ S.msgs=[{t,x}]; renderStatus(); }
+
+/* ---------- adding files ---------- */
+const isPdf = f=> f.type==="application/pdf" || /\.pdf$/i.test(f.name);
+const isHeic = f=> /\.(heic|heif|hif)$/i.test(f.name) || /^image\/hei[cf]/i.test(f.type);
+const isImg = f=> /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+async function addFiles(list){
+  const T=TOOLS[S.tool]; let arr=[...list]; const bad=[]; const added=[];
+  const OK={pdf:isPdf,img:isImg,kml:f=>/\.km[lz]$/i.test(f.name),heic:isHeic,text:f=>/\.(txt|docx)$/i.test(f.name)||f.type==="text/plain"};
+  arr = arr.filter(f=> OK[T.kind](f) || (bad.push(f.name+" (format mos emas)"),false));
+  if(!T.multi) arr=arr.slice(0,1);
+  for(const f of arr){
+    if(T.kind==="text"){ try{ S.tx.in=await readTextFile(f); S.tx.sample=false; S.tx.prev=null; }catch(e){ bad.push(f.name+" o'qilmadi."); } continue; }
+    if(T.kind==="kml"){ try{ const g=parseKml(await readKml(f)); added.push({id:++uid,kind:"kml",name:f.name,size:f.size,geo:g,map:mapSvg(g),sub:`${fmt(f.size)} · ${g.pt.length} nuqta · ${g.ln.length} chiziq · ${g.pg.length} poligon`}); }catch(e){ bad.push(f.name+": "+(e.message||"o'qilmadi.")); } continue; }
+    if(T.kind==="heic"){ added.push({id:++uid,kind:"heic",name:f.name,size:f.size,blob:f}); continue; }
+    if(T.kind==="img"){ added.push({id:++uid,kind:"img",name:f.name,size:f.size,blob:f,url:URL.createObjectURL(f)}); continue; }
+    try{
+      const bytes=await f.arrayBuffer();
+      const doc=await PDFDocument.load(bytes,{ignoreEncryption:true});
+      const item={id:++uid,kind:"pdf",name:f.name,size:f.size,bytes,pages:doc.getPageCount(),encrypted:doc.isEncrypted};
+      if(item.encrypted) bad.push(f.name+" parol bilan himoyalangan. Natija buzilgan chiqishi mumkin.");
+      added.push(item);
+    }catch(e){ bad.push(f.name+" ochilmadi. U buzilgan yoki parol bilan himoyalangan bo'lishi mumkin."); }
+  }
+  if(added.length){
+    S.files = T.multi ? S.files.concat(added) : [added[0]];
+    S.result=null;
+  }
+  S.msgs = bad.map(x=>({t:"err",x}));
+  renderFiles(); renderStatus();
+  for(const f of added) if(f.kind==="pdf") makeThumb(f);
+  if(S.tool==="organize" && added.length) initOrg();
+}
+async function makeThumb(f){
+  try{ const d=await pdfjsDoc(f.bytes); const c=await renderPage(d,0,null,120); f.thumb=c.toDataURL("image/jpeg",.8); d.destroy(); renderFiles(); }catch(e){}
+}
+
+/* ---------- pdf.js helpers ---------- */
+function pdfjsDoc(bytes){ return pdfjsLib.getDocument({data:new Uint8Array(bytes.slice(0)),isEvalSupported:false,disableFontFace:false}).promise; }
+async function renderPage(doc,i,scale,targetW){
+  const page=await doc.getPage(i+1);
+  if(!scale){ const v=page.getViewport({scale:1}); scale=targetW/v.width; }
+  const vp=page.getViewport({scale});
+  const c=document.createElement("canvas"); c.width=Math.max(1,Math.round(vp.width)); c.height=Math.max(1,Math.round(vp.height));
+  const ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
+  await page.render({canvasContext:ctx,viewport:vp}).promise; page.cleanup();
+  return c;
+}
+const toBlob=(c,type,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("Rasm yaratilmadi")),type,q));
+
+/* ---------- organize ---------- */
+async function initOrg(){
+  const f=S.files[0]; if(!f) return;
+  S.org={fileId:f.id,pages:[...Array(f.pages).keys()].map(i=>({src:i,rot:0})),thumbs:{}};
+  renderFiles(); updRun();
+  try{
+    const d=await pdfjsDoc(f.bytes);
+    for(let i=0;i<f.pages;i++){
+      if(!S.org||S.org.fileId!==f.id){ d.destroy(); return; }
+      const c=await renderPage(d,i,null,160); S.org.thumbs[i]=c.toDataURL("image/jpeg",.75);
+      document.querySelectorAll(`img[data-src="${i}"]`).forEach(im=>{im.src=S.org.thumbs[i];im.style.visibility="visible";});
+    }
+    d.destroy();
+  }catch(e){}
+}
+
+/* ---------- events ---------- */
+const filesBox=$("#files");
+filesBox.addEventListener("click",e=>{
+  const a=e.target.closest("[data-act],[data-pg]"); if(!a||S.busy) return;
+  const i=+a.dataset.i;
+  if(a.dataset.act==="pick") $("#picker").click();
+  else if(a.dataset.act==="sample") loadSample();
+  else if(a.dataset.act==="txsample"){ S.tx.in=TX_SAMPLE; S.tx.sample=true; S.tx.prev=null; S.msgs=[]; renderFiles(); }
+  else if(a.dataset.act==="txclear"){ S.tx.in=""; S.tx.sample=false; S.tx.prev=null; S.msgs=[]; renderFiles(); $("#tx-in").focus(); }
+  else if(a.dataset.act==="copy") copyOut(a.dataset.k,a);
+  else if(a.dataset.act==="dltx"){ const k=a.dataset.k, t=k==="new"?S.tx.out:S.tx.cyr; if(t) saveFile(k==="new"?"matn-yangi-alifbo.txt":"matn-kirill.txt",new Blob([t],{type:"text/plain"})); }
+  else if(a.dataset.act==="up"){ [S.files[i-1],S.files[i]]=[S.files[i],S.files[i-1]]; S.result=null; renderFiles(); renderStatus(); }
+  else if(a.dataset.act==="down"){ [S.files[i+1],S.files[i]]=[S.files[i],S.files[i+1]]; S.result=null; renderFiles(); renderStatus(); }
+  else if(a.dataset.act==="rm"){ const f=S.files.splice(i,1)[0]; if(f.url) URL.revokeObjectURL(f.url); S.result=null; renderFiles(); renderStatus(); }
+  else if(a.dataset.pg){
+    const P=S.org.pages;
+    if(a.dataset.pg==="left") [P[i-1],P[i]]=[P[i],P[i-1]];
+    if(a.dataset.pg==="right") [P[i+1],P[i]]=[P[i],P[i+1]];
+    if(a.dataset.pg==="rl") P[i].rot=(P[i].rot+270)%360;
+    if(a.dataset.pg==="rr") P[i].rot=(P[i].rot+90)%360;
+    if(a.dataset.pg==="rm") P.splice(i,1);
+    S.result=null; renderFiles(); renderStatus();
+  }
+});
+let txT=0;
+filesBox.addEventListener("input",e=>{ if(e.target.id!=="tx-in") return; S.tx.in=e.target.value; if(S.tx.sample){ S.tx.sample=false; const t=document.querySelector(".sampletag"); if(t) t.remove(); } S.msgs=[]; clearTimeout(txT); txT=setTimeout(txUpdate,120); });
+filesBox.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches(".drop")){ e.preventDefault(); $("#picker").click(); }});
+filesBox.addEventListener("dragover",e=>{ const d=e.target.closest(".drop"); if(!d) return; e.preventDefault(); d.classList.add("over"); });
+filesBox.addEventListener("dragleave",e=>{ const d=e.target.closest(".drop"); if(d) d.classList.remove("over"); });
+filesBox.addEventListener("drop",e=>{ const d=e.target.closest(".drop"); if(!d) return; e.preventDefault(); d.classList.remove("over"); if(e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>{ e.preventDefault(); if(!e.target.closest(".drop") && e.dataTransfer.files.length && !S.busy) addFiles(e.dataTransfer.files); });
+$("#picker").addEventListener("change",e=>{ if(e.target.files.length) addFiles(e.target.files); e.target.value=""; });
+$("#opts").addEventListener("click",e=>{
+  const ai=e.target.closest('[data-act="txai"]'); if(ai){ txAI(ai); return; }
+  const b=e.target.closest("[data-org]"); if(!b||!S.org||S.busy) return;
+  if(b.dataset.org==="rotall") S.org.pages.forEach(p=>p.rot=(p.rot+90)%360);
+  if(b.dataset.org==="reset") S.org.pages=[...Array(S.files[0].pages).keys()].map(i=>({src:i,rot:0}));
+  S.result=null; renderFiles(); renderStatus();
+});
+$("#opts").addEventListener("change",e=>{ if(e.target.id==="tx-spell"){ S.tx.spell=e.target.checked; txUpdate(); return; } if(S.result){ S.result=null; renderStatus(); } });
+$("#status").addEventListener("click",e=>{ if(e.target.closest('[data-act="txundo"]') && S.tx.prev!=null){ S.tx.in=S.tx.prev; S.tx.prev=null; S.msgs=[{t:"info",x:"Asl matn qaytarildi."}]; renderFiles(); return; } if(e.target.closest('[data-act="save"]') && S.result) saveFile(S.result.name,S.result.blob); });
+
+/* ---------- saving ---------- */
+let dlP=null;
+async function saveFile(name,blob){
+  let dl=null;
+  try{ if(window.claude && window.claude.use){ dlP = dlP || window.claude.use("downloads"); dl = await dlP; } }catch(e){ dl=null; }
+  if(dl){
+    try{ await dl.save({filename:name,data:blob}); S.msgs=[{t:"ok",x:name+" saqlandi."}]; }
+    catch(e){
+      const c=e&&e.code;
+      S.msgs=[{t:c==="declined"?"info":"err",x: c==="declined"?"Saqlash bekor qilindi.": c==="rate_limited"?"Saqlash oynasi allaqachon ochiq. Uni yopib, qayta bosing.": "Faylni saqlab bo'lmadi ("+(e&&e.message||c||"xato")+")."}];
+    }
+    renderStatus(); return;
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+
+/* ---------- run ---------- */
+$("#run").addEventListener("click",async()=>{
+  if(S.busy) return;
+  S.busy=true; S.result=null; S.msgs=[]; S.progress="Boshlandi…"; updRun(); renderStatus();
+  const prog=t=>{ S.progress=t; renderStatus(); };
+  try{
+    const r=await RUN[S.tool](prog);
+    S.progress=null;
+    if(r) S.result=r;
+  }catch(e){ S.progress=null; S.msgs=[{t:"err",x:e.message||"Kutilmagan xato yuz berdi."}]; console.error(e); }
+  S.busy=false; updRun(); renderStatus();
+});
+const val=id=>{ const el=document.getElementById(id); return el?el.value:null; };
+const radio=n=>{ const el=document.querySelector(`input[name="${n}"]:checked`); return el?el.value:null; };
+const load=f=>PDFDocument.load(f.bytes,{ignoreEncryption:true});
+const pdfBlob=b=>new Blob([b],{type:"application/pdf"});
+
+function parseRange(str,n){
+  const out=[]; const parts=String(str||"").split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
+  if(!parts.length) throw new Error("Sahifalarni kiriting, masalan: 1-3, 5");
+  for(const p of parts){
+    let m=p.match(/^(\d*)\s*-\s*(\d*)$/), a,b;
+    if(m && (m[1]||m[2])){ a=m[1]?+m[1]:1; b=m[2]?+m[2]:n; }
+    else if(/^\d+$/.test(p)){ a=b=+p; }
+    else throw new Error(`"${p}" tushunarsiz. Masalan: 1-3, 5, 8-`);
+    if(a>b)[a,b]=[b,a];
+    if(a<1||b>n) throw new Error(`"${p}" faylda yo'q. Faylda ${n} ta sahifa bor.`);
+    for(let i=a;i<=b;i++) out.push(i-1);
+  }
+  return out;
+}
+
+/* ---------- HEIC -> JPEG ---------- */
+const errTxt = e => (e && (e.message || e.code || (typeof e==="string"?e:""))) || "noma'lum xato";
+function loadScript(src){ return new Promise((res,rej)=>{ const el=document.createElement("script"); el.src=src; el.onload=res; el.onerror=()=>{ el.remove(); rej(new Error("skript yuklanmadi")); }; document.head.appendChild(el); }); }
+async function loadFirst(urls,test){
+  for(const u of urls){ try{ await loadScript(u); if(test()) return; }catch(e){} }
+  throw new Error("konvertor yuklanmadi (internetni tekshiring)");
+}
+/* libheif-js: yangi WASM dekoder (iPhone suratlari uchun eng ishonchlisi) */
+let lhP=null;
+function getLibheif(){
+  if(!lhP) lhP=(async()=>{
+    if(typeof window.libheif!=="function" && !(window.libheif&&window.libheif.HeifDecoder))
+      await loadFirst(["vendor/libheif-bundle.js"],()=>typeof window.libheif==="function"||(window.libheif&&window.libheif.HeifDecoder));
+    const L=window.libheif; return typeof L==="function" ? await L() : L;
+  })().catch(e=>{ lhP=null; throw e; });
+  return lhP;
+}
+/* heic2any: zaxira dekoder */
+let h2P=null;
+function getHeic2any(){
+  if(window.heic2any) return Promise.resolve(window.heic2any);
+  if(!h2P) h2P=loadFirst(["vendor/heic2any.min.js"],()=>!!window.heic2any).then(()=>window.heic2any).catch(e=>{ h2P=null; throw e; });
+  return h2P;
+}
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const MAXPX = IOS ? 16000000 : 120000000;
+/* bitmap/ImageData -> oq fonli JPEG (kerak bo'lsa kichraytiriladi) */
+async function drawJpeg(src,w,h,q){
+  const k=Math.min(1,Math.sqrt(MAXPX/(w*h))); const W=Math.max(1,Math.round(w*k)), H=Math.max(1,Math.round(h*k));
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  x.fillStyle="#fff"; x.fillRect(0,0,W,H); x.drawImage(src,0,0,W,H);
+  const b=await toBlob(c,"image/jpeg",q); c.width=c.height=0;
+  return {blob:b,scaled:k<1};
+}
+async function viaNative(file,q){
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  try{ return await drawJpeg(bmp,bmp.width,bmp.height,q); } finally{ bmp.close&&bmp.close(); }
+}
+async function viaLibheif(file,q){
+  const lib=await getLibheif();
+  const imgs=new lib.HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()));
+  if(!imgs||!imgs.length) throw new Error("fayl ichida rasm topilmadi");
+  /* asosiy (eng katta) rasmni tanlaymiz */
+  let im=imgs[0]; for(const t of imgs) if(t.get_width()*t.get_height() > im.get_width()*im.get_height()) im=t;
+  const w=im.get_width(), h=im.get_height();
+  const data=new ImageData(w,h);
+  await new Promise((res,rej)=>im.display(data,r=>r?res():rej(new Error("dekodlash xatosi"))));
+  const bmp=await createImageBitmap(data);
+  try{ return await drawJpeg(bmp,w,h,q); } finally{ bmp.close&&bmp.close(); try{ imgs.forEach(t=>t.free&&t.free()); }catch(e){} }
+}
+async function viaHeic2any(file,q){
+  const lib=await getHeic2any();
+  const out=await lib({blob:file,toType:"image/jpeg",quality:q});
+  const b=Array.isArray(out)?out[0]:out;
+  if(!b||!b.size) throw new Error("bo'sh natija");
+  return {blob:b,scaled:false};
+}
+/* ketma-ket urinadi: brauzer -> libheif-js -> heic2any. Hammasi yiqilsa sabablarni birga beradi */
+async function heicToJpeg(file,q,onLib){
+  const why=[];
+  const steps=[["brauzer",viaNative],["libheif",viaLibheif],["heic2any",viaHeic2any]];
+  for(const [name,fn] of steps){
+    if(name!=="brauzer") onLib&&onLib();
+    try{ const r=await fn(file,q); if(r&&r.blob&&r.blob.size>0) return r; why.push(name+": bo'sh natija"); }
+    catch(e){ why.push(name+": "+errTxt(e)); console.warn("[HEIC]",name,e); }
+  }
+  const err=new Error(why.slice(1).join(" | ")||why.join(" | ")); err.detail=why; throw err;
+}
+
+const RUN={
+  async heic(prog){
+    const q=+val("hc-q")||.85, F=S.files, n=F.length, ok=[], bad=[]; let scaled=0;
+    for(const [k,f] of F.entries()){
+      prog(`Rasm ${k+1} / ${n}`);
+      try{
+        const r=await heicToJpeg(f.blob,q,()=>prog(`Rasm ${k+1} / ${n} · konvertor ishlamoqda…`));
+        ok.push({name:base(f.name),blob:r.blob}); if(r.scaled) scaled++;
+      }catch(e){ bad.push({name:f.name,why:errTxt(e)}); console.error("[HEIC]",f.name,e); }
+    }
+    if(!ok.length) throw new Error((n===1 ? bad[0].name+" aylantirilmadi." : "Birorta fayl ham aylantirilmadi.")+" Sabab: "+bad[0].why);
+    const notes=[]; if(scaled) notes.push(scaled+" ta rasm iPhone cheklovi sababli kichraytirildi");
+    if(bad.length) say("err",`O'tkazib yuborildi (${bad.length}): ${bad.map(x=>x.name).join(", ")}. Sabab: ${bad[0].why}`);
+    if(ok.length===1){ const o=ok[0]; return {name:o.name+".jpg",blob:o.blob,note:["1 ta rasm",...notes].join(" · ")}; }
+    prog("ZIP tayyorlanmoqda…");
+    const zip=new JSZip(), seen={};
+    for(const o of ok){ let nm=o.name; if(seen[nm]){ nm+="-"+(++seen[nm]); } else seen[nm]=1; zip.file(nm+".jpg",o.blob); }
+    return {name:"heic-jpg.zip",blob:await zip.generateAsync({type:"blob"}),note:[ok.length+" ta rasm",...notes].join(" · ")};
+  },
+  async merge(prog){
+    const out=await PDFDocument.create(); let n=0;
+    for(const [k,f] of S.files.entries()){
+      prog(`Qo'shilmoqda: ${k+1} / ${S.files.length}`);
+      const src=await load(f); const ps=await out.copyPages(src,src.getPageIndices()); ps.forEach(p=>out.addPage(p)); n+=ps.length;
+    }
+    prog("Saqlanmoqda…");
+    return {name:"birlashtirilgan.pdf",blob:pdfBlob(await out.save()),note:n+" sahifa"};
+  },
+  async split(prog){
+    const f=S.files[0]; const src=await load(f);
+    if(radio("spmode")==="each"){
+      const zip=new JSZip(); const n=src.getPageCount(); const w=String(n).length;
+      for(let i=0;i<n;i++){
+        prog(`Sahifa ${i+1} / ${n}`);
+        const d=await PDFDocument.create(); const [p]=await d.copyPages(src,[i]); d.addPage(p);
+        zip.file(`${base(f.name)}-${String(i+1).padStart(w,"0")}.pdf`,await d.save());
+      }
+      prog("ZIP tayyorlanmoqda…");
+      return {name:base(f.name)+"-sahifalar.zip",blob:await zip.generateAsync({type:"blob"}),note:n+" ta PDF"};
+    }
+    const idx=parseRange(val("sp-range"),src.getPageCount());
+    const d=await PDFDocument.create(); (await d.copyPages(src,idx)).forEach(p=>d.addPage(p));
+    return {name:base(f.name)+"-ajratilgan.pdf",blob:pdfBlob(await d.save()),note:idx.length+" sahifa"};
+  },
+  async organize(prog){
+    const f=S.files[0]; const src=await load(f); const d=await PDFDocument.create();
+    const ps=await d.copyPages(src,S.org.pages.map(p=>p.src));
+    ps.forEach((p,i)=>{ const r=S.org.pages[i].rot; if(r) p.setRotation(degrees(((p.getRotation().angle||0)+r)%360)); d.addPage(p); });
+    prog("Saqlanmoqda…");
+    return {name:base(f.name)+"-tartiblangan.pdf",blob:pdfBlob(await d.save()),note:ps.length+" sahifa"};
+  },
+  async img2pdf(prog){
+    const d=await PDFDocument.create(); const size=val("ip-size"); const m=+val("ip-margin");
+    for(const [k,f] of S.files.entries()){
+      prog(`Rasm ${k+1} / ${S.files.length}`);
+      let img;
+      try{
+        if(f.blob.type==="image/png"||/\.png$/i.test(f.name)) img=await d.embedPng(await f.blob.arrayBuffer());
+        else{
+          const bmp=await createImageBitmap(f.blob,{imageOrientation:"from-image"});
+          const c=document.createElement("canvas"); c.width=bmp.width; c.height=bmp.height;
+          const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0); bmp.close&&bmp.close();
+          img=await d.embedJpg(await (await toBlob(c,"image/jpeg",.92)).arrayBuffer());
+        }
+      }catch(e){ throw new Error(f.name+" rasmini o'qib bo'lmadi."); }
+      let pw,ph; const iw=img.width*.75, ih=img.height*.75;
+      if(size==="fit"){ pw=iw+2*m; ph=ih+2*m; }
+      else { const land=img.width>img.height; pw=land?841.89:595.28; ph=land?595.28:841.89; }
+      const s=Math.min((pw-2*m)/iw,(ph-2*m)/ih, size==="fit"?1:Infinity);
+      const w=iw*s,h=ih*s; const pg=d.addPage([pw,ph]);
+      pg.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
+    }
+    prog("Saqlanmoqda…");
+    return {name:(S.files.length===1?base(S.files[0].name):"rasmlar")+".pdf",blob:pdfBlob(await d.save()),note:S.files.length+" sahifa"};
+  },
+  async pdf2img(prog){
+    const f=S.files[0]; const fm=val("pi-fmt"); const sc=(+val("pi-dpi"))/72;
+    const type=fm==="png"?"image/png":"image/jpeg"; const doc=await pdfjsDoc(f.bytes); const n=doc.numPages; const w=String(n).length;
+    const blobs=[];
+    for(let i=0;i<n;i++){
+      prog(`Sahifa ${i+1} / ${n}`);
+      const c=await renderPage(doc,i,sc); blobs.push(await toBlob(c,type,.9)); c.width=c.height=0;
+    }
+    doc.destroy();
+    if(n===1) return {name:`${base(f.name)}.${fm}`,blob:blobs[0],note:"1 ta rasm"};
+    prog("ZIP tayyorlanmoqda…");
+    const zip=new JSZip(); blobs.forEach((b,i)=>zip.file(`${base(f.name)}-${String(i+1).padStart(w,"0")}.${fm}`,b));
+    return {name:base(f.name)+"-rasmlar.zip",blob:await zip.generateAsync({type:"blob"}),note:n+" ta rasm"};
+  },
+  async compress(prog){
+    const f=S.files[0]; const lv=radio("cplev");
+    const [sc,q]= lv==="hi"?[1.1,.5]: lv==="lo"?[2,.82]:[1.5,.66];
+    const doc=await pdfjsDoc(f.bytes); const n=doc.numPages; const out=await PDFDocument.create();
+    for(let i=0;i<n;i++){
+      prog(`Sahifa ${i+1} / ${n}`);
+      const page=await doc.getPage(i+1); const v1=page.getViewport({scale:1});
+      const c=await renderPage(doc,i,sc); const jb=await toBlob(c,"image/jpeg",q); c.width=c.height=0;
+      const img=await out.embedJpg(await jb.arrayBuffer());
+      out.addPage([v1.width,v1.height]).drawImage(img,{x:0,y:0,width:v1.width,height:v1.height});
+    }
+    doc.destroy(); prog("Saqlanmoqda…");
+    const blob=pdfBlob(await out.save());
+    if(blob.size>=f.size*0.97){ say("info",`Bu fayl allaqachon ixcham (${fmt(f.size)}). Siqish uni kichraytirmadi. "Kuchli" darajani sinab ko'ring.`); return null; }
+    return {name:base(f.name)+"-siqilgan.pdf",blob,note:`${fmt(f.size)} → ${fmt(blob.size)} (−${Math.round((1-blob.size/f.size)*100)}%)`};
+  },
+  async watermark(prog){
+    const f=S.files[0]; const text=(val("wm-text")||"").trim(); if(!text) throw new Error("Suv belgisi uchun yozuv kiriting.");
+    const pt=+val("wm-size"), ang=+val("wm-angle"), op=(+val("wm-op"))/100, col=val("wm-color");
+    try{ await document.fonts.ready; }catch(e){}
+    const k=4, fs=pt*k; const c=document.createElement("canvas"); const x=c.getContext("2d");
+    const font=`600 ${fs}px "IBM Plex Sans", Arial, sans-serif`; x.font=font;
+    const tw=Math.ceil(x.measureText(text).width); c.width=tw+fs*.4; c.height=Math.ceil(fs*1.35);
+    x.font=font; x.fillStyle=col; x.textBaseline="middle"; x.fillText(text,fs*.2,c.height/2);
+    const d=await load(f); const img=await d.embedPng(await (await toBlob(c,"image/png")).arrayBuffer());
+    const t=ang*Math.PI/180, cos=Math.cos(t), sin=Math.sin(t);
+    d.getPages().forEach((p,i)=>{
+      prog(`Sahifa ${i+1} / ${d.getPageCount()}`);
+      const b=p.getCropBox(); let w=c.width/k, h=c.height/k;
+      const maxW=(ang?Math.hypot(b.width,b.height):b.width)*0.85; if(w>maxW){ h*=maxW/w; w=maxW; }
+      const cx=b.x+b.width/2, cy=b.y+b.height/2;
+      p.drawImage(img,{x:cx-(w/2*cos-h/2*sin),y:cy-(w/2*sin+h/2*cos),width:w,height:h,rotate:degrees(ang),opacity:op});
+    });
+    prog("Saqlanmoqda…");
+    return {name:base(f.name)+"-belgili.pdf",blob:pdfBlob(await d.save()),note:d.getPageCount()+" sahifa"};
+  },
+  async numbers(prog){
+    const f=S.files[0]; const d=await load(f); const font=await d.embedFont(StandardFonts.Helvetica);
+    const pos=val("nm-pos"), fm=val("nm-fmt"), st=parseInt(val("nm-start"),10), sz=+val("nm-size");
+    const start=Number.isFinite(st)?st:1; const pages=d.getPages(); const N=start+pages.length-1; const mg=28;
+    pages.forEach((p,i)=>{
+      const n=start+i; const s= fm==="nN"?`${n} / ${N}`: fm==="p"?`Sahifa ${n}`: fm==="d"?`- ${n} -`:`${n}`;
+      const b=p.getCropBox(); const w=font.widthOfTextAtSize(s,sz);
+      const xx= pos.endsWith("r")? b.x+b.width-mg-w : pos.endsWith("l")? b.x+mg : b.x+(b.width-w)/2;
+      const yy= pos[0]==="t"? b.y+b.height-mg-sz*.7 : b.y+mg;
+      p.drawText(s,{x:xx,y:yy,size:sz,font,color:rgb(.2,.2,.24)});
+    });
+    prog("Saqlanmoqda…");
+    return {name:base(f.name)+"-raqamli.pdf",blob:pdfBlob(await d.save()),note:pages.length+" sahifa"};
+  }
+};
+
+/* ---------- samples ---------- */
+async function samplePdf(name,n,hue){
+  const d=await PDFDocument.create(); const fb=await d.embedFont(StandardFonts.HelveticaBold); const f=await d.embedFont(StandardFonts.Helvetica);
+  const H=[[.14,.26,.85],[.10,.55,.40],[.80,.35,.15]][hue%3];
+  for(let i=1;i<=n;i++){
+    const p=d.addPage([595.28,841.89]);
+    p.drawRectangle({x:0,y:760,width:595.28,height:82,color:rgb(...H)});
+    p.drawText(name.replace(".pdf",""),{x:48,y:792,size:22,font:fb,color:rgb(1,1,1)});
+    p.drawText(`Sahifa ${i} / ${n}`,{x:48,y:700,size:30,font:fb,color:rgb(.1,.1,.15)});
+    for(let l=0;l<14;l++) p.drawRectangle({x:48,y:640-l*28,width:l%4===3?300:499,height:9,color:rgb(.86,.87,.9)});
+    p.drawText("Namuna fayl. NPDF sinovi uchun yaratilgan.",{x:48,y:60,size:10,font:f,color:rgb(.45,.45,.5)});
+  }
+  const b=await d.save(); return new File([b],name,{type:"application/pdf"});
+}
+async function sampleImg(name,i){
+  const c=document.createElement("canvas"); c.width=1200; c.height=i%2?1600:900; const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,c.width,c.height); g.addColorStop(0,["#2343D8","#1A7547","#B45309"][i%3]); g.addColorStop(1,"#141A2E");
+  x.fillStyle=g; x.fillRect(0,0,c.width,c.height); x.fillStyle="#fff"; x.font="600 84px Arial, sans-serif"; x.fillText("Namuna rasm "+(i+1),70,160);
+  return new File([await toBlob(c,"image/jpeg",.9)],name,{type:"image/jpeg"});
+}
+async function loadSample(){
+  const T=TOOLS[S.tool];
+  if(T.kind==="kml") return addFiles([new File([KML_SAMPLE],"namuna-xarita.kml",{type:"application/vnd.google-earth.kml+xml"})]);
+  if(T.kind==="img") return addFiles([await sampleImg("namuna-rasm-1.jpg",0),await sampleImg("namuna-rasm-2.jpg",1),await sampleImg("namuna-rasm-3.jpg",2)]);
+  if(S.tool==="merge") return addFiles([await samplePdf("namuna-hisobot.pdf",3,0),await samplePdf("namuna-ilova.pdf",2,1)]);
+  return addFiles([await samplePdf("namuna-hujjat.pdf",5,S.tool.length)]);
+}
+
+/* ---------- alphabet + spelling ---------- */
+const TX_SAMPLE = "O'zbekiston Respublikasi Prezidenti yangi alifbo to'g'risidagi qonunni imzoladi. xozir shahar va qishloqlarda bu xaqida ko'p gapirilmoqda.Yangi alifboda to'rtta harf birikmasi o'rniga bittadan harf ishlatiladi , bu yozishni ancha osonlashtiradi. Bu o'zgarish 2027-yil 22-apreldan kuchga kiradi.\n\nraxmat, e'tiboringiz uchun!";
+S.tx.in = TX_SAMPLE;
+const APR = "[ʻʼ'‘’`´ʹ′]";
+const isUp = c => !!c && c !== c.toLowerCase();
+const isL = c => !!c && /\p{L}/u.test(c);
+const CYR_V = "аеёиоуэюяўыАЕЁИОУЭЮЯЎЫ";
+const CY = {а:"a",б:"b",в:"v",г:"g",д:"d",ж:"j",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"x",ч:"ç",ш:"ş",щ:"ş",ъ:"'",ы:"i",ь:"",э:"e",ё:"yo",ю:"yu",я:"ya",ў:"ö",қ:"q",ғ:"ğ",ҳ:"h"};
+function lat2new(t){
+  t = t.replace(new RegExp("([OoGg])"+APR,"g"), (m,c)=>({O:"Ö",o:"ö",G:"Ğ",g:"ğ"})[c]);
+  t = t.replace(new RegExp("([Ss])"+APR+"([Hh])","g"), "$1\u0001$2");
+  t = t.replace(/([Ss])([Hh])/g, (m,a)=> a==="S"?"Ş":"ş");
+  t = t.replace(/([Cc])([Hh])/g, (m,a)=> a==="C"?"Ç":"ç");
+  t = t.replace(/\u0001/g, "");
+  t = t.replace(new RegExp("(\\p{L})"+APR+"(?=\\p{L})","gu"), "$1'");
+  return t;
+}
+function cyr2new(t){
+  let o = "";
+  for(let i=0;i<t.length;i++){
+    const ch=t[i], lo=ch.toLowerCase(); let r;
+    if(lo==="е"){ const p=t[i-1]; r=(!isL(p)||CYR_V.includes(p)||"ъьЪЬ".includes(p))?"ye":"e"; }
+    else if(lo==="ц"){ const p=t[i-1]; r=(p&&CYR_V.includes(p))?"ts":"s"; }
+    else if(lo in CY) r=CY[lo];
+    else { o+=ch; continue; }
+    if(isUp(ch) && r){ const nb=t[i+1], pb=t[i-1]; const all=(isL(nb)&&isUp(nb))||(isL(pb)&&isUp(pb)&&!isL(nb)); r = all ? r.toUpperCase() : r[0].toUpperCase()+r.slice(1); }
+    o+=r;
+  }
+  return o;
+}
+const toNew = t => cyr2new(lat2new(t));
+const LC = {a:"а",b:"б",c:"с",d:"д",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з","ş":"ш","ç":"ч","ö":"ў","ğ":"ғ"};
+const LV = "aeiouöAEIOUÖ";
+function new2cyr(t){
+  let o="";
+  for(let i=0;i<t.length;i++){
+    const ch=t[i], lo=ch.toLowerCase(), nx=t[i+1], nlo=nx?nx.toLowerCase():"";
+    let r, step=1;
+    if(lo==="y" && nlo && "oaue".includes(nlo)){ r={o:"ё",a:"я",u:"ю",e:"е"}[nlo]; step=2; }
+    else if(lo==="e"){ const p=t[i-1]; r=(!isL(p)||LV.includes(p))?"э":"е"; }
+    else if(ch==="'"){ if(isL(t[i-1])&&isL(nx)) r="ъ"; else { o+=ch; continue; } }
+    else if(lo in LC) r=LC[lo];
+    else { o+=ch; continue; }
+    if(isUp(ch)) r=r.toUpperCase();
+    o+=r; i+=step-1;
+  }
+  return o;
+}
+const WHOLE = {xam:"ham",xar:"har",xa:"ha",xavo:"havo",xaqida:"haqida",xaqda:"haqda",kop:"köp",boladi:"böladi",bolsa:"bölsa",bolib:"bölib",bolgan:"bölgan",boldi:"böldi",bolsin:"bölsin",bolmaydi:"bölmaydi",bolmasa:"bölmasa",bolişi:"bölişi",bolaman:"bölaman",kordim:"kördim",korib:"körib",korgan:"körgan",korsatiş:"körsatiş",qoşiş:"qöşiş",qoşib:"qöşib",songra:"söngra",qanday:"qanday"};
+const STEM = {xozir:"hozir",xamma:"hamma",xafta:"hafta",xayot:"hayot",xisob:"hisob",xokim:"hokim",xujjat:"hujjat",xolat:"holat",xamda:"hamda",xurmat:"hurmat",xudud:"hudud",xukumat:"hukumat",xamkor:"hamkor",xech:"hech",raxmat:"rahmat",ozbek:"özbek",uzbek:"özbek",togri:"töğri",tögri:"töğri",toğri:"töğri",tugil:"tuğil",yahşi:"yaxşi",ogil:"öğil"};
+function matchCase(w,f){ if(w.length>1 && w===w.toUpperCase()) return f.toUpperCase(); if(isUp(w[0])) return f[0].toUpperCase()+f.slice(1); return f; }
+function spell(t){
+  const ch=[]; let pn=0;
+  t = t.replace(/\p{L}[\p{L}']*/gu, w=>{
+    const lo=w.toLowerCase(); let f=null;
+    if(WHOLE[lo] && WHOLE[lo]!==lo) f=WHOLE[lo];
+    else for(const k in STEM){ if(lo.startsWith(k)){ f=STEM[k]+lo.slice(k.length); break; } }
+    if(!f) return w; f=matchCase(w,f); ch.push([w,f]); return f;
+  });
+  const R = (re,fn)=>{ t=t.replace(re,(...a)=>{ pn++; return fn(...a); }); };
+  R(/[ \t]{2,}/g, ()=>" ");
+  R(/[ \t]+([,.;:!?])/g, (m,p)=>p);
+  R(/([,;:!?])(?=\p{L})/gu, (m,p)=>p+" ");
+  R(/\.(?=\p{Lu})/gu, ()=>". ");
+  R(/(^|[.!?…]\s+|\n\s*)(\p{Ll})/gu, (m,a,b)=>a+b.toUpperCase());
+  return {t,ch,pn};
+}
+const hl = t => esc(t).replace(/[ŞÇÖĞşçöğ]+/g, m=>`<mark>${m}</mark>`);
+const outBox = (k,t,b)=>`<div class="out"><div class="ohead"><b>${t}</b><span class="badge">${b}</span><span class="grow"></span>
+  <button class="iconbtn" type="button" data-act="copy" data-k="${k}" aria-label="Nusxa olish" title="Nusxa olish">${ic("copy",16)}</button>
+  <button class="iconbtn" type="button" data-act="dltx" data-k="${k}" aria-label="Yuklab olish (.txt)" title="Yuklab olish (.txt)">${ic("down",16)}</button></div>
+  <div class="otext" id="tx-${k}" tabindex="0"></div></div>`;
+function renderText(){
+  $("#files").innerHTML = `<div class="tx">
+    <div class="txbar"><label for="tx-in" class="flabel">Matn <span class="hint">· eski lotin yoki kirill yozuvida</span></label>
+      <div class="txbtns"><button class="btn sm" type="button" data-act="pick">Fayldan ochish</button><button class="btn sm" type="button" data-act="txsample">Namuna</button><button class="btn sm" type="button" data-act="txclear">Tozalash</button></div></div>
+    ${S.tx.sample?`<span class="sampletag">Namuna matn. O'zingiznikini yozing yoki joylang.</span>`:""}
+    <textarea id="tx-in" spellcheck="false" placeholder="Matnni shu yerga yozing yoki joylang…">${esc(S.tx.in)}</textarea>
+    <div class="outs">${outBox("new","Yangi alifbo","Ş Ç Ö Ğ")}${outBox("cyr","Kirill","Ш Ч Ў Ғ")}</div></div>`;
+  txUpdate();
+}
+function txUpdate(){
+  let t=toNew(S.tx.in), ch=[], pn=0;
+  if(S.tx.spell!==false){ const r=spell(t); t=r.t; ch=r.ch; pn=r.pn; }
+  S.tx.out=t; S.tx.cyr=new2cyr(t); S.tx.ch=ch; S.tx.pn=pn;
+  const a=document.getElementById("tx-new"), b=document.getElementById("tx-cyr"), ph=`<span class="empty">Natija shu yerda chiqadi.</span>`;
+  if(a) a.innerHTML = t.trim()? hl(t) : ph;
+  if(b){ if(S.tx.cyr.trim()) b.textContent=S.tx.cyr; else b.innerHTML=ph; }
+  renderStatus();
+}
+function renderTextStatus(){
+  let h="";
+  for(const m of S.msgs) h+=`<div class="msg ${m.t}">${esc(m.x)}</div>`;
+  if(S.tx.prev!=null) h+=`<button class="btn" type="button" data-act="txundo">Asl matnga qaytarish</button>`;
+  if(S.tx.spell!==false){
+    if(S.tx.ch.length||S.tx.pn){
+      const cnt=new Map(); S.tx.ch.forEach(([a,b])=>{ const k=a+"\u0000"+b; cnt.set(k,(cnt.get(k)||0)+1); });
+      h+=`<div class="fixes"><div class="flabel">Tuzatildi</div>${cnt.size?`<div class="chips">${[...cnt].map(([k,n])=>{ const [a,b]=k.split("\u0000"); return `<span class="fx"><s>${esc(a)}</s> → ${esc(b)}${n>1?` ×${n}`:""}</span>`; }).join("")}</div>`:""}${S.tx.pn?`<p class="note">Tinish belgilari, bo'shliqlar va bosh harflar: ${S.tx.pn} ta</p>`:""}</div>`;
+    } else if(S.tx.in.trim()) h+=`<p class="empty">Ko'p uchraydigan xatolar topilmadi.</p>`;
+  }
+  $("#status").innerHTML=h;
+}
+function copyOut(k,btn){
+  const t=k==="new"?S.tx.out:S.tx.cyr; if(!t) return;
+  let p; try{ p=navigator.clipboard.writeText(t); }catch(e){ p=Promise.reject(e); }
+  p.then(()=>{ btn.classList.add("done"); setTimeout(()=>btn.classList.remove("done"),1400); say("ok","Nusxa olindi."); },
+    ()=>{ const el=document.getElementById("tx-"+k); const r=document.createRange(); r.selectNodeContents(el); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); say("info","Matn belgilandi. Nusxa olish uchun Ctrl+C bosing."); });
+}
+async function readTextFile(f){
+  if(/\.docx$/i.test(f.name)){
+    const z=await JSZip.loadAsync(await f.arrayBuffer()); const x=await z.file("word/document.xml").async("string");
+    const d=new DOMParser().parseFromString(x,"application/xml");
+    return [...d.getElementsByTagNameNS("*","p")].map(p=>[...p.getElementsByTagNameNS("*","t")].map(t=>t.textContent).join("")).join("\n");
+  }
+  return await f.text();
+}
+const samP = (async()=>{ try{ return (window.claude && window.claude.use) ? await window.claude.use("sample") : null; }catch(e){ return null; } })();
+samP.then(sm=>{ if(sm){ S.hasAI=true; const w=document.getElementById("tx-ai-wrap"); if(w) w.hidden=false; } });
+async function txAI(btn){
+  const sm=await samP; const text=S.tx.in.trim(); if(!sm||!text) return;
+  if(text.length>20000){ say("err","Matn juda uzun. AI tekshiruv uchun 20 000 belgigacha bo'lgan qismni kiriting."); return; }
+  const lbl=btn.textContent; btn.disabled=true; btn.textContent="Tekshirilmoqda…";
+  try{
+    const r=await sm(`Sen tajribali o'zbek tili muharririsan. Quyidagi matndagi imlo, tinish belgisi va grammatik xatolarni tuzat. Matnning ma'nosini, uslubini va yozuvini (lotin yoki kirill) o'zgartirma, yangi gap qo'shma va hech narsani olib tashlama. Faqat tuzatilgan matnning o'zini qaytar, izohsiz.\n\n<matn>\n${text}\n</matn>`,{modelTier:"default",cache:false});
+    const out=(r.text||"").replace(/^\s*<matn>\s*/,"").replace(/\s*<\/matn>\s*$/,"").trim();
+    if(out){ S.tx.prev=S.tx.in; S.tx.in=out; S.tx.sample=false; S.msgs=[{t:"ok",x:"AI matnni tekshirib, tuzatdi."}]; renderFiles(); }
+  }catch(e){
+    const c=e&&e.code; S.msgs=[{t:"err",x: c==="not_granted"?"AI tekshiruvga ruxsat berilmadi.": c==="rate_limited"?"So'rovlar ko'payib ketdi. Birozdan keyin urinib ko'ring.":"AI tekshiruvda xato: "+((e&&e.message)||c||"noma'lum")}]; renderStatus();
+  }
+  btn.disabled=false; btn.textContent=lbl;
+}
+
+/* ---------- KML → SHP ---------- */
+const KML_SAMPLE=`<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Namuna</name><Folder><name>Joylar</name>
+<Placemark><name>Amir Temur xiyoboni</name><Point><coordinates>69.2797,41.3111</coordinates></Point></Placemark>
+<Placemark><name>Chorsu bozori</name><Point><coordinates>69.2340,41.3266</coordinates></Point></Placemark>
+<Placemark><name>Mustaqillik maydoni</name><Point><coordinates>69.2690,41.3160</coordinates></Point></Placemark></Folder>
+<Placemark><name>Yo'nalish</name><LineString><coordinates>69.2340,41.3266 69.2500,41.3200 69.2690,41.3160 69.2797,41.3111</coordinates></LineString></Placemark>
+<Placemark><name>Hudud</name><ExtendedData><Data name="holati"><value>namuna</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>69.255,41.305 69.292,41.305 69.292,41.323 69.255,41.323 69.255,41.305</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+</Document></kml>`;
+async function readKml(f){
+  if(/\.kmz$/i.test(f.name)){
+    const z=await JSZip.loadAsync(await f.arrayBuffer());
+    const names=Object.keys(z.files).filter(n=>/\.kml$/i.test(n)); if(!names.length) throw new Error("KMZ ichida KML fayl topilmadi.");
+    const n=names.find(x=>/(^|\/)doc\.kml$/i.test(x))||names[0]; return await z.file(n).async("string");
+  }
+  return await f.text();
+}
+const kids=(el,tag)=>[...el.children].filter(c=>c.localName===tag);
+const kt=(el,tag)=>{ const e=kids(el,tag)[0]; return e?e.textContent.trim():""; };
+const strip=s=>s.replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+const kc=s=>(s||"").trim().split(/\s+/).map(p=>p.split(",").map(Number)).filter(a=>a.length>=2&&isFinite(a[0])&&isFinite(a[1])).map(a=>[a[0],a[1]]);
+function ring(c){ if(c.length<3) return null; const a=c[0],b=c[c.length-1]; if(a[0]!==b[0]||a[1]!==b[1]) c=c.concat([a]); return c.length>=4?c:null; }
+function parseKml(xml){
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  if(doc.getElementsByTagName("parsererror").length) throw new Error("KML fayl buzilgan yoki noto'g'ri.");
+  const g={pt:[],ln:[],pg:[],fields:[{name:"NAME",key:"NAME"},{name:"DESCR",key:"DESCR"},{name:"FOLDER",key:"FOLDER"}]};
+  const used=new Set(["NAME","DESCR","FOLDER"]), keyMap=new Map();
+  const fieldFor=k=>{ if(keyMap.has(k)) return keyMap.get(k);
+    let n=k.normalize("NFKD").replace(/[^\x00-\x7F]/g,"").toUpperCase().replace(/[^A-Z0-9_]/g,"_").slice(0,10)||"F"; let base=n.slice(0,8), i=1;
+    while(used.has(n)) n=(base+"_"+(i++)).slice(0,10);
+    used.add(n); const key="x:"+k; keyMap.set(k,key); g.fields.push({name:n,key}); return key; };
+  for(const pm of doc.getElementsByTagNameNS("*","Placemark")){
+    const at={NAME:kt(pm,"name"),DESCR:strip(kt(pm,"description")),FOLDER:""};
+    let p=pm.parentElement; while(p&&p.localName!=="Folder") p=p.parentElement; if(p) at.FOLDER=kt(p,"name");
+    for(const d of pm.getElementsByTagNameNS("*","Data")){ const n=d.getAttribute("name"); if(n) at[fieldFor(n)]=kt(d,"value"); }
+    for(const d of pm.getElementsByTagNameNS("*","SimpleData")){ const n=d.getAttribute("name"); if(n) at[fieldFor(n)]=d.textContent.trim(); }
+    for(const e of pm.getElementsByTagNameNS("*","Point")){ const c=kc(e.getElementsByTagNameNS("*","coordinates")[0]?.textContent); if(c.length) g.pt.push({at,pts:[c[0]]}); }
+    for(const e of pm.getElementsByTagNameNS("*","LineString")){ const c=kc(e.getElementsByTagNameNS("*","coordinates")[0]?.textContent); if(c.length>=2) g.ln.push({at,parts:[c]}); }
+    for(const e of pm.getElementsByTagNameNS("*","Polygon")){
+      const rc=b=>[...e.getElementsByTagNameNS("*",b)].map(x=>ring(kc(x.getElementsByTagNameNS("*","coordinates")[0]?.textContent))).filter(Boolean);
+      const outer=rc("outerBoundaryIs"); if(outer.length) g.pg.push({at,parts:[outer[0],...rc("innerBoundaryIs")]});
+    }
+  }
+  if(!g.pt.length&&!g.ln.length&&!g.pg.length) throw new Error("Faylda nuqta, chiziq yoki poligon topilmadi.");
+  return g;
+}
+function mapSvg(g){
+  const all=[]; g.pt.forEach(f=>all.push(f.pts[0])); g.ln.forEach(f=>f.parts.forEach(p=>all.push(...p))); g.pg.forEach(f=>f.parts.forEach(p=>all.push(...p)));
+  if(!all.length||all.length>20000) return "";
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity; all.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);});
+  const W=360,H=200,pad=16,k=Math.cos((y0+y1)/2*Math.PI/180)||1, sw=Math.max((x1-x0)*k,1e-9), sh=Math.max(y1-y0,1e-9);
+  const s=Math.min((W-2*pad)/sw,(H-2*pad)/sh), ox=(W-sw*s)/2, oy=(H-sh*s)/2;
+  const P=([x,y])=>`${(ox+(x-x0)*k*s).toFixed(1)},${(H-oy-(y-y0)*s).toFixed(1)}`;
+  let v=`<svg class="kmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fayldagi obyektlar xaritasi">`;
+  g.pg.forEach(f=>{ v+=`<path class="kpg" fill-rule="evenodd" d="${f.parts.map(p=>"M"+p.map(P).join("L")+"Z").join("")}"/>`; });
+  g.ln.forEach(f=>f.parts.forEach(p=>{ v+=`<polyline class="kln" points="${p.map(P).join(" ")}"/>`; }));
+  g.pt.forEach(f=>{ const [cx,cy]=P(f.pts[0]).split(","); v+=`<circle class="kpt" cx="${cx}" cy="${cy}" r="4.5"/>`; });
+  return v+"</svg>";
+}
+const cw=r=>{ let a=0; for(let i=0;i<r.length-1;i++) a+=(r[i+1][0]-r[i][0])*(r[i+1][1]+r[i][1]); return a>0; };
+function shpHdr(d,len,type,bb){ d.setInt32(0,9994); d.setInt32(24,len/2); d.setInt32(28,1000,true); d.setInt32(32,type,true); bb.forEach((v,i)=>d.setFloat64(36+8*i,v,true)); }
+function buildShp(type,feats){
+  const tb=[Infinity,Infinity,-Infinity,-Infinity];
+  const recs=feats.map(f=>{
+    if(type===1){ const [x,y]=f.pts[0]; const b=new ArrayBuffer(20), d=new DataView(b); d.setInt32(0,1,true); d.setFloat64(4,x,true); d.setFloat64(12,y,true);
+      tb[0]=Math.min(tb[0],x); tb[1]=Math.min(tb[1],y); tb[2]=Math.max(tb[2],x); tb[3]=Math.max(tb[3],y); return b; }
+    const parts=type===5? f.parts.map((r,i)=> (cw(r)===(i===0))? r : r.slice().reverse()) : f.parts;
+    const n=parts.reduce((a,p)=>a+p.length,0), b=new ArrayBuffer(44+4*parts.length+16*n), d=new DataView(b);
+    const bb=[Infinity,Infinity,-Infinity,-Infinity]; parts.forEach(p=>p.forEach(([x,y])=>{bb[0]=Math.min(bb[0],x);bb[1]=Math.min(bb[1],y);bb[2]=Math.max(bb[2],x);bb[3]=Math.max(bb[3],y);}));
+    for(let i=0;i<4;i++) tb[i]=i<2?Math.min(tb[i],bb[i]):Math.max(tb[i],bb[i]);
+    d.setInt32(0,type,true); bb.forEach((v,i)=>d.setFloat64(4+8*i,v,true)); d.setInt32(36,parts.length,true); d.setInt32(40,n,true);
+    let o=44, idx=0; parts.forEach(p=>{ d.setInt32(o,idx,true); o+=4; idx+=p.length; });
+    parts.forEach(p=>p.forEach(([x,y])=>{ d.setFloat64(o,x,true); d.setFloat64(o+8,y,true); o+=16; }));
+    return b;
+  });
+  const len=100+recs.reduce((a,b)=>a+8+b.byteLength,0), shp=new ArrayBuffer(len), shx=new ArrayBuffer(100+8*recs.length);
+  const ds=new DataView(shp), dx=new DataView(shx), u=new Uint8Array(shp);
+  shpHdr(ds,len,type,tb); shpHdr(dx,shx.byteLength,type,tb);
+  let o=100; recs.forEach((b,i)=>{ dx.setInt32(100+8*i,o/2); dx.setInt32(104+8*i,b.byteLength/2); ds.setInt32(o,i+1); ds.setInt32(o+4,b.byteLength/2); u.set(new Uint8Array(b),o+8); o+=8+b.byteLength; });
+  return {shp,shx};
+}
+function buildDbf(feats,fields){
+  const enc=new TextEncoder();
+  const cut=b=>{ if(b.length<=254) return b; let c=254; while(c>0&&(b[c]&0xC0)===0x80) c--; return b.slice(0,c); };
+  const vals=feats.map(f=>fields.map(fl=>cut(enc.encode(String(f.at[fl.key]??"")))));
+  const lens=fields.map((_,j)=>Math.max(1,...vals.map(v=>v[j].length)));
+  const hl=32+32*fields.length+1, rl=1+lens.reduce((a,b)=>a+b,0), buf=new Uint8Array(hl+rl*feats.length+1), d=new DataView(buf.buffer), now=new Date();
+  buf[0]=3; buf[1]=now.getFullYear()-1900; buf[2]=now.getMonth()+1; buf[3]=now.getDate();
+  d.setUint32(4,feats.length,true); d.setUint16(8,hl,true); d.setUint16(10,rl,true);
+  fields.forEach((f,j)=>{ const o=32+32*j; for(let k=0;k<f.name.length&&k<10;k++) buf[o+k]=f.name.charCodeAt(k); buf[o+11]=67; buf[o+16]=lens[j]; });
+  buf[hl-1]=0x0D; buf.fill(0x20,hl,buf.length-1);
+  vals.forEach((v,i)=>{ let o=hl+i*rl+1; v.forEach((b,j)=>{ buf.set(b,o); o+=lens[j]; }); });
+  buf[buf.length-1]=0x1A; return buf;
+}
+const PRJ='GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]';
+RUN.kml = async function(prog){
+  const f=S.files[0], g=f.geo, zip=new JSZip(), b=base(f.name), notes=[];
+  for(const [nm,ty,fs,lb] of [["nuqtalar",1,g.pt,"nuqta"],["chiziqlar",3,g.ln,"chiziq"],["poligonlar",5,g.pg,"poligon"]]){
+    if(!fs.length) continue; prog(`Yozilmoqda: ${nm}`);
+    const {shp,shx}=buildShp(ty,fs);
+    zip.file(`${b}_${nm}.shp`,shp); zip.file(`${b}_${nm}.shx`,shx); zip.file(`${b}_${nm}.dbf`,buildDbf(fs,g.fields));
+    zip.file(`${b}_${nm}.prj`,PRJ); zip.file(`${b}_${nm}.cpg`,"UTF-8"); notes.push(`${fs.length} ${lb}`);
+  }
+  prog("ZIP tayyorlanmoqda…");
+  return {name:`${b}_shp.zip`,blob:await zip.generateAsync({type:"blob"}),note:notes.join(", ")};
+};
+
+
+/* ---------- languages: uz (Latin, source), uzc (Cyrillic, transliterated), ru (dictionary) ---------- */
+const RU = {
+  "PDF va rasm vositalari":"Инструменты для PDF и картинок",
+  "Fayllar qurilmadan chiqmaydi":"Файлы не покидают устройство",
+  "Vositalar":"Инструменты",
+  "Tartib":"Порядок","Konvertatsiya":"Конвертация","Tahrir":"Правка","Matn va xarita":"Текст и карты",
+  "Birlashtirish":"Объединить","Ajratish":"Разделить","Sahifalarni tartiblash":"Упорядочить страницы",
+  "Rasmdan PDF":"Картинки в PDF","PDFdan rasm":"PDF в картинки","Siqish":"Сжать","Suv belgisi":"Водяной знак",
+  "Sahifa raqamlari":"Номера страниц","Yangi alifbo":"Новый алфавит",
+  "Bir nechta PDFni bittaga":"Несколько PDF в один","Kerakli sahifalarni olish":"Извлечь нужные страницы","Burish, o'chirish, joylash":"Повернуть, удалить, переставить",
+  "JPG, PNG, WEBP → PDF":"JPG, PNG, WEBP → PDF","iPhone suratlarini JPG ga":"Фото с iPhone в JPG","Har sahifa → JPG yoki PNG":"Каждая страница → JPG или PNG",
+  "Fayl hajmini kamaytirish":"Уменьшить размер файла","Sahifalarga yozuv qo'shish":"Добавить надпись на страницы","Har sahifaga raqam":"Номер на каждой странице",
+  "Ş Ç Ö Ğ · kirill · imlo":"Ş Ç Ö Ğ · кириллица · орфография","Xarita fayllarini aylantirish":"Конвертация файлов карт",
+  "PDF birlashtirish":"Объединение PDF","PDF ajratish":"Разделение PDF","Rasmdan PDF ":"Картинки в PDF","HEIC dan JPG ga":"HEIC в JPG","PDF siqish":"Сжатие PDF",
+  "Suv belgisi qo'shish":"Добавить водяной знак","Yangi alifbo, kirill va imlo":"Новый алфавит, кириллица и орфография","KML dan SHP ga":"KML в SHP",
+  "Bir nechta PDF faylni bitta faylga yig'ing. Tartibini o'q tugmalari bilan o'zgartiring.":"Соберите несколько PDF в один файл. Порядок меняется кнопками со стрелками.",
+  "Kerakli sahifalarni alohida faylga oling yoki har bir sahifani alohida saqlang.":"Сохраните нужные страницы в отдельный файл или каждую страницу отдельно.",
+  "Sahifalarni aylantiring, keraksizlarini o'chiring yoki joyini almashtiring.":"Поворачивайте страницы, удаляйте лишние или меняйте их местами.",
+  "Rasmlarni (masalan, telefon bilan olingan hujjat suratlari) bitta PDF faylga aylantiring.":"Превратите картинки (например, снимки документов с телефона) в один PDF.",
+  "iPhone va iPad suratlarini (HEIC, HEIF) hamma joyda ochiladigan JPG formatiga aylantiring. Bir nechta fayl bo'lsa, ZIP arxivda beriladi.":"Переведите фото с iPhone и iPad (HEIC, HEIF) в JPG, который открывается везде. Если файлов несколько, они придут в ZIP-архиве.",
+  "Har bir sahifani rasmga aylantiring. Bir nechta sahifa bo'lsa, ZIP arxivda beriladi.":"Превратите каждую страницу в картинку. Если страниц несколько, они придут в ZIP-архиве.",
+  "Fayl hajmini kichraytiring. Ayniqsa skanerlangan hujjatlar va rasmli PDFlar uchun foydali.":"Уменьшите размер файла. Особенно полезно для сканов и PDF с картинками.",
+  "Har bir sahifaga shaffof yozuv qo'ying, masalan MAXFIY yoki kompaniya nomi.":"Поставьте полупрозрачную надпись на каждую страницу, например «КОНФИДЕНЦИАЛЬНО» или название компании.",
+  "Har bir sahifaga tartib raqamini qo'ying.":"Пронумеруйте каждую страницу.",
+  "Matnni bir vaqtning o'zida yangi o'zbek alifbosiga va kirillga o'giradi hamda imlo xatolarini tuzatadi. Eski lotin yoki kirill matn qabul qilinadi.":"Переводит узбекский текст на новый алфавит и на кириллицу одновременно и исправляет ошибки. Принимается текст на старой латинице или кириллице.",
+  "Google Earth KML yoki KMZ faylini GIS dasturlari (QGIS, ArcGIS) uchun shape-fayllarga aylantiring.":"Переведите файл KML или KMZ из Google Earth в shape-файлы для ГИС-программ (QGIS, ArcGIS).",
+  "PDF yaratish":"Создать PDF","JPG ga aylantirish":"Перевести в JPG","Rasmga aylantirish":"Перевести в картинки","Raqam qo'yish":"Пронумеровать","SHP ga aylantirish":"Перевести в SHP","Saqlash":"Сохранить",
+  "Kamida 2 ta PDF qo'shing. Fayllar ro'yxatdagi tartibda birlashtiriladi.":"Добавьте хотя бы 2 PDF. Файлы объединятся в порядке списка.",
+  "Usul":"Способ","Tanlangan sahifalar":"Выбранные страницы","Bitta yangi PDF faylga":"В один новый PDF","Har bir sahifa alohida":"Каждая страница отдельно","ZIP arxivda beriladi":"Придут в ZIP-архиве",
+  "Sahifalar":"Страницы","Vergul bilan ajrating. \"5-\" = 5-sahifadan oxirigacha.":"Через запятую. «5-» = с 5-й страницы до конца.",
+  "Hamma sahifalar":"Все страницы","90° burish":"Повернуть на 90°","Asliga qaytarish":"Вернуть как было",
+  "Har sahifa ostidagi tugmalar bilan burish, surish va o'chirish mumkin.":"Кнопками под каждой страницей можно повернуть, сдвинуть или удалить её.",
+  "Sahifa o'lchami":"Размер страницы","A4 (210 × 297 mm)":"A4 (210 × 297 мм)","Rasm o'lchamida":"По размеру картинки","Chetdan bo'sh joy":"Поля","Yo'q":"Нет","Kichik (7 mm)":"Маленькие (7 мм)","Katta (14 mm)":"Большие (14 мм)",
+  "A4 tanlanganda sahifa yo'nalishi (tik yoki yotiq) rasmga qarab avtomatik tanlanadi.":"Для A4 ориентация (книжная или альбомная) выбирается по картинке автоматически.",
+  "JPG sifati":"Качество JPG","Yuqori · 95%":"Высокое · 95%","Tavsiya etiladi · 85%":"Рекомендуется · 85%","Kichik hajm · 70%":"Меньше размер · 70%",
+  "Bir nechta fayl tanlasangiz, hammasi bitta ZIP arxivga yig'iladi. Suratdagi joylashuv va kamera ma'lumotlari (EXIF) JPG ga o'tmaydi.":"Если выбрать несколько файлов, все соберутся в один ZIP-архив. Геолокация и данные камеры (EXIF) в JPG не переносятся.",
+  "Format":"Формат","JPG (kichik hajm)":"JPG (меньше размер)","PNG (sifat yo'qolmaydi)":"PNG (без потери качества)","Aniqlik":"Разрешение",
+  "72 DPI · ekran uchun":"72 DPI · для экрана","150 DPI · standart":"150 DPI · стандарт","300 DPI · chop etish uchun":"300 DPI · для печати",
+  "Siqish darajasi":"Степень сжатия","Kuchli":"Сильное","Eng kichik hajm, sifat pastroq":"Минимальный размер, качество ниже","Tavsiya etiladi":"Рекомендуется","Hajm va sifat muvozanati":"Баланс размера и качества",
+  "Yengil":"Лёгкое","Sifat yuqori, hajm kamroq kamayadi":"Качество выше, размер уменьшится меньше",
+  "Siqishda sahifalar rasmga aylantiriladi, shuning uchun matnni belgilab yoki qidirib bo'lmaydi.":"При сжатии страницы превращаются в картинки, поэтому текст нельзя будет выделить или найти поиском.",
+  "Yozuv":"Надпись","O'lchami":"Размер","Kichik":"Маленький","O'rta":"Средний","Katta":"Большой","Joylashuvi":"Положение","Diagonal":"По диагонали","Gorizontal":"Горизонтально",
+  "Rangi":"Цвет","Kulrang":"Серый","Qizil":"Красный","Ko'k":"Синий","Shaffoflik:":"Прозрачность:",
+  "Pastda, o'rtada":"Внизу по центру","Pastda, o'ngda":"Внизу справа","Pastda, chapda":"Внизу слева","Tepada, o'ngda":"Вверху справа","Tepada, o'rtada":"Вверху по центру",
+  "Ko'rinishi":"Вид","Sahifa 1":"Страница 1","Boshlang'ich raqam":"Начальный номер","Shrift o'lchami":"Размер шрифта",
+  "Imlo xatolarini to'g'rilash":"Исправлять ошибки","Ko'p uchraydigan xatolar, tinish belgilari, ortiqcha bo'shliqlar va gap boshidagi bosh harf":"Частые ошибки, знаки препинания, лишние пробелы и заглавная буква в начале предложения",
+  "✦ AI bilan chuqur tekshirish":"✦ Глубокая проверка с ИИ","Hamma imlo va grammatik xatolarni topadi. Bu tugma bosilganda matn Claude'ga yuboriladi.":"Находит все орфографические и грамматические ошибки. По нажатию текст отправляется в Claude.",
+  "Yangi alifbo: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Qonun 2027-yil 22-aprelda kuchga kiradi.":"Новый алфавит: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Закон вступает в силу 22 апреля 2027 года.",
+  "Natija":"Результат",
+  "Nuqtalar, chiziqlar va poligonlar alohida shape-faylga yoziladi. Har biri .shp, .shx, .dbf, .prj va .cpg fayllaridan iborat, hammasi bitta ZIP arxivda.":"Точки, линии и полигоны записываются в отдельные shape-файлы. Каждый состоит из файлов .shp, .shx, .dbf, .prj и .cpg, всё в одном ZIP-архиве.",
+  "Koordinatalar tizimi: WGS 84 (EPSG:4326). Atributlar: NAME, DESCR, FOLDER va KML'dagi qo'shimcha maydonlar. KMZ fayllar ham qabul qilinadi.":"Система координат: WGS 84 (EPSG:4326). Атрибуты: NAME, DESCR, FOLDER и дополнительные поля из KML. Файлы KMZ тоже принимаются.",
+  "Yana rasm qo'shish":"Добавить ещё картинки","Yana fayl qo'shish":"Добавить ещё файлы","yoki shu yerga tashlang":"или перетащите сюда","yoki shu yerga sudrab tashlang":"или перетащите сюда",
+  "HEIC suratlarni tanlang":"Выберите фото HEIC","Rasmlarni tanlang":"Выберите картинки","PDF fayllarni tanlang":"Выберите PDF-файлы","PDF faylni tanlang":"Выберите PDF-файл",
+  "Namuna fayl bilan sinab ko'rish":"Попробовать на примере","Boshqa fayl":"Другой файл",
+  "Yuqoriga":"Вверх","Pastga":"Вниз","Olib tashlash":"Убрать","Chapga surish":"Сдвинуть влево","Chapga burish":"Повернуть влево","O'ngga burish":"Повернуть вправо","O'chirish":"Удалить","O'ngga surish":"Сдвинуть вправо",
+  "Hamma sahifalar o'chirildi. \"Asliga qaytarish\" tugmasini bosing.":"Все страницы удалены. Нажмите «Вернуть как было».",
+  "Ishlanmoqda…":"Обработка…","Boshlandi…":"Начинаем…","Saqlanmoqda…":"Сохраняем…","ZIP tayyorlanmoqda…":"Готовим ZIP…",
+  "Yuklab olish":"Скачать","Sozlamalarni tanlang va tugmani bosing.":"Выберите настройки и нажмите кнопку.","Avval fayl qo'shing.":"Сначала добавьте файл.",
+  "Matn":"Текст","· eski lotin yoki kirill yozuvida":"· на старой латинице или кириллице","Fayldan ochish":"Открыть файл","Namuna":"Пример","Tozalash":"Очистить",
+  "Namuna matn. O'zingiznikini yozing yoki joylang.":"Это пример. Напишите или вставьте свой текст.","Matnni shu yerga yozing yoki joylang…":"Напишите или вставьте текст сюда…",
+  "Kirill":"Кириллица","Natija shu yerda chiqadi.":"Здесь появится результат.","Nusxa olish":"Копировать","Yuklab olish (.txt)":"Скачать (.txt)",
+  "Asl matnga qaytarish":"Вернуть исходный текст","Tuzatildi":"Исправлено","Ko'p uchraydigan xatolar topilmadi.":"Частых ошибок не найдено.",
+  "Nusxa olindi.":"Скопировано.","Matn belgilandi. Nusxa olish uchun Ctrl+C bosing.":"Текст выделен. Нажмите Ctrl+C, чтобы скопировать.","Asl matn qaytarildi.":"Исходный текст возвращён.",
+  "Matn juda uzun. AI tekshiruv uchun 20 000 belgigacha bo'lgan qismni kiriting.":"Текст слишком длинный. Для проверки ИИ вставьте часть до 20 000 знаков.",
+  "AI matnni tekshirib, tuzatdi.":"ИИ проверил и исправил текст.","AI tekshiruvga ruxsat berilmadi.":"Проверка ИИ не разрешена.","So'rovlar ko'payib ketdi. Birozdan keyin urinib ko'ring.":"Слишком много запросов. Попробуйте чуть позже.",
+  "Saqlash bekor qilindi.":"Сохранение отменено.","Saqlash oynasi allaqachon ochiq. Uni yopib, qayta bosing.":"Окно сохранения уже открыто. Закройте его и нажмите ещё раз.",
+  "Kutilmagan xato yuz berdi.":"Произошла непредвиденная ошибка.","Sahifalarni kiriting, masalan: 1-3, 5":"Укажите страницы, например: 1-3, 5",
+  "Suv belgisi uchun yozuv kiriting.":"Введите текст водяного знака.","Faylda nuqta, chiziq yoki poligon topilmadi.":"В файле не найдено точек, линий или полигонов.",
+  "KML fayl buzilgan yoki noto'g'ri.":"Файл KML повреждён или некорректен.","KMZ ichida KML fayl topilmadi.":"Внутри KMZ нет файла KML.","Birorta fayl ham aylantirilmadi.":"Ни один файл не удалось перевести.",
+  "Fayldagi obyektlar xaritasi":"Карта объектов в файле","1-sahifa":"Страница 1",
+  "NPDF · Bepul, ro'yxatdan o'tmasdan va cheklovsiz. Hamma ish brauzerda bajariladi.":"NPDF · Бесплатно, без регистрации и ограничений. Всё работает прямо в браузере.",
+  "Savollar va takliflar":"Вопросы и предложения","Telegram orqali yozing, javob beramiz.":"Напишите в Telegram, мы ответим.","Telegram'da yozish":"Написать в Telegram",
+  "Saytni qo'llab-quvvatlash!":"Поддержать сайт!","NPDF bepul. Uning ishlashiga yordam bering.":"NPDF бесплатный. Помогите ему работать дальше.","Qo'llab-quvvatlash":"Поддержать",
+  "Til":"Язык"
+};
+const RU_RX = [
+  [/^Sahifa (\d+) \/ (\d+)$/, "Страница $1 / $2"],
+  [/^Rasm (\d+) \/ (\d+) · konvertor ishlamoqda…$/, "Картинка $1 / $2 · идёт конвертация…"],
+  [/^Rasm (\d+) \/ (\d+)$/, "Картинка $1 / $2"],
+  [/^Qo'shilmoqda: (\d+) \/ (\d+)$/, "Добавляем: $1 / $2"],
+  [/^Yozilmoqda: nuqtalar$/, "Записываем точки"],[/^Yozilmoqda: chiziqlar$/, "Записываем линии"],[/^Yozilmoqda: poligonlar$/, "Записываем полигоны"],
+  [/^"(.*)" tushunarsiz\. Masalan: 1-3, 5, 8-$/, "«$1» непонятно. Например: 1-3, 5, 8-"],
+  [/^"(.*)" faylda yo'q\. Faylda (\d+) ta sahifa bor\.$/, "«$1» нет в файле. В файле страниц: $2."],
+  [/^Bu fayl allaqachon ixcham \((.+)\)\. Siqish uni kichraytirmadi\. "Kuchli" darajani sinab ko'ring\.$/, "Файл уже компактный ($1). Сжатие его не уменьшило. Попробуйте «Сильное»."],
+  [/^(.+) \(format mos emas\)$/, "$1 (неподходящий формат)"],
+  [/^(.+) o'qilmadi\.$/, "$1: не удалось прочитать."],
+  [/^(.+) parol bilan himoyalangan\. Natija buzilgan chiqishi mumkin\.$/, "$1 защищён паролем. Результат может получиться повреждённым."],
+  [/^(.+) ochilmadi\. U buzilgan yoki parol bilan himoyalangan bo'lishi mumkin\.$/, "$1 не открылся. Возможно, он повреждён или защищён паролем."],
+  [/^(.+) saqlandi\.$/, "$1 сохранён."],
+  [/^Faylni saqlab bo'lmadi \((.*)\)\.$/, "Не удалось сохранить файл ($1)."],
+  [/^AI tekshiruvda xato: (.*)$/, "Ошибка проверки ИИ: $1"],
+  [/^O'tkazib yuborildi \((\d+)\): (.*)\. Sabab: (.*)$/, "Пропущено ($1): $2. Причина: $3"],
+  [/^(.+) aylantirilmadi\. Sabab: (.*)$/, "$1 не удалось перевести. Причина: $2"],
+  [/^Birorta fayl ham aylantirilmadi\. Sabab: (.*)$/, "Ни один файл не удалось перевести. Причина: $1"],
+  [/^Tinish belgilari, bo'shliqlar va bosh harflar: (\d+) ta$/, "Знаки препинания, пробелы и заглавные буквы: $1"],
+  [/^Yana (rasm|fayl) qo'shish$/, m=>m[1]==="rasm"?"Добавить ещё картинки":"Добавить ещё файлы"],
+  [/^Sahifa (\d+)$/, "Страница $1"],
+  [/^(\d+) \(asli (\d+)\)$/, "$1 (было $2)"]
+];
+/* parts inside longer lines: "2 KB · 3 sahifa", "1 ta rasm · ...", "4 nuqta, 2 chiziq" */
+const RU_PART = [
+  [/(\d+) sahifa\b/g, "$1 стр."],[/(\d+) ta rasm\b/g, "$1 карт."],[/(\d+) ta PDF\b/g, "$1 PDF"],
+  [/(\d+) nuqta\b/g, "$1 точ."],[/(\d+) chiziq\b/g, "$1 лин."],[/(\d+) poligon\b/g, "$1 полиг."],
+  [/iPhone cheklovi sababli kichraytirildi/g, "уменьшено из-за ограничения iPhone"],
+  [/noma'lum xato/g, "неизвестная ошибка"],[/noma'lum/g, "неизвестно"],[/bo'sh natija/g, "пустой результат"],
+  [/konvertor yuklanmadi \(internetni tekshiring\)/g, "конвертер не загрузился (проверьте интернет)"],[/skript yuklanmadi/g, "скрипт не загрузился"],
+  [/dekodlash xatosi/g, "ошибка декодирования"],[/fayl ichida rasm topilmadi/g, "в файле нет картинки"],[/Rasm yaratilmadi/g, "картинка не создана"]
+];
+const CY_FIX = {"Konvertatsiya":"Конвертация","Yangi alifbo: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Qonun 2027-yil 22-aprelda kuchga kiradi.":"Янги алифбо: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Қонун 2027 йил 22 апрелда кучга киради.","Ş Ç Ö Ğ · kirill · imlo":"Ş Ç Ö Ğ · кирилл · имло","Til":"Тил"};
+const KEEP = /(https?:\/\/\S+|[\w.-]+\.(?:pdf|jpe?g|png|zip|heic|heif|kml|kmz|shp|shx|dbf|prj|cpg|txt|docx|webp)\b|\.(?:shp|shx|dbf|prj|cpg|txt)\b|[\wŞÇÖĞşçöğ]*[ŞÇÖĞşçöğ][\wŞÇÖĞşçöğ]*|\b[A-Z][A-Z0-9]+(?:[:.]\d+)?|\b(?:iPhone|iPad|Google|Earth|Claude|QGIS|ArcGIS|Telegram|NPDF|shape|Ctrl\+C|KB|MB)\b|\b(?:sh|ch|oʻ|gʻ)(?= →))/g;
+function toCyrUI(t){
+  if(CY_FIX[t.trim()]) return t.replace(t.trim(),CY_FIX[t.trim()]);
+  let o="", last=0;
+  t.replace(KEEP,(m,_a,off)=>{ o+=new2cyr(lat2new(t.slice(last,off)))+m; last=off+m.length; return m; });
+  o+=new2cyr(lat2new(t.slice(last)));
+  return o.replace(/Конвертатсия/g,"Конвертация").replace(/обект/g,"объект").replace(/(\d)-йил/g,"$1 йил").replace(/ Б(?=$|[\s·,)])/g," B");
+}
+function toRu(t){
+  const k=t.trim(); if(!k) return t;
+  let r = RU[k];
+  if(r==null){ for(const [re,rep] of RU_RX){ const m=k.match(re); if(m){ r = typeof rep==="function"?rep(m):k.replace(re,rep); break; } } }
+  if(r==null){ let x=k; for(const [re,rep] of RU_PART) x=x.replace(re,rep); if(x!==k) r=x; }
+  return r==null ? t : t.replace(k,r);
+}
+const LANGS = {uz:{html:"uz",title:"NPDF — PDF birlashtirish, siqish, ajratish | Bepul va cheklovsiz"},uzc:{html:"uz-Cyrl",title:"NPDF — PDF бирлаштириш, сиқиш, ажратиш | Бепул ва чекловсиз"},ru:{html:"ru",title:"NPDF — объединить, сжать, разделить PDF | Бесплатно и без ограничений"}};
+let LANG = "uz";
+try{ LANG = localStorage.getItem("npdf-lang") || ""; }catch(e){ LANG=""; }
+if(!LANGS[LANG]) LANG = /^ru/i.test(navigator.language||"") ? "ru" : "uz";
+const ORIG = new WeakMap(), ORIGA = new WeakMap(), ATTRS = ["placeholder","aria-label","title","alt"];
+const SKIP = "textarea,script,style,.otext,.fx,.name,.result .name,[data-notr]";
+const tr = t => LANG==="ru" ? toRu(t) : LANG==="uzc" ? toCyrUI(t) : t;
+function trText(n){
+  const p=n.parentElement; if(!p || (p.closest(SKIP) && !p.closest(".empty"))) return;
+  if(!/[A-Za-z]/.test(n.nodeValue)) return;
+  if(!ORIG.has(n)) ORIG.set(n,n.nodeValue);
+  const v=tr(ORIG.get(n)); if(v!==n.nodeValue) n.nodeValue=v;
+}
+function trEl(el){
+  if(el.nodeType===3) return trText(el);
+  if(el.nodeType!==1 || el.closest("textarea,script,style,[data-notr]")) return;
+  const all=[el,...el.querySelectorAll("*")];
+  for(const e of all){
+    if(e.matches(".name")) continue;
+    for(const a of ATTRS){ if(!e.hasAttribute(a)) continue; let o=ORIGA.get(e); if(!o){ o={}; ORIGA.set(e,o); } if(!(a in o)) o[a]=e.getAttribute(a); const v=tr(o[a]); if(e.getAttribute(a)!==v) e.setAttribute(a,v); }
+  }
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) trText(n);
+}
+new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="childList") m.addedNodes.forEach(trEl); else if(m.type==="attributes" && ATTRS.includes(m.attributeName)){ const o=ORIGA.get(m.target); const cur=m.target.getAttribute(m.attributeName); if(o && cur!==tr(o[m.attributeName])){ o[m.attributeName]=cur; trEl(m.target); } } } })
+  .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:ATTRS});
+function setLang(l){
+  LANG=l; try{ localStorage.setItem("npdf-lang",l); }catch(e){}
+  document.documentElement.lang=LANGS[l].html; document.title=LANGS[l].title;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+  trEl(document.body);
+}
+document.getElementById("langs").addEventListener("click",e=>{ const b=e.target.closest("[data-lang]"); if(b && b.dataset.lang!==LANG) setLang(b.dataset.lang); });
+setLang(LANG);
+
+renderGroups(); renderTool();
+})();
+</script>
+</body>
+</html>
