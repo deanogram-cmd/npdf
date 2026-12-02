@@ -7,10 +7,10 @@
 ## Структура
 
 - `index.html` — весь сайт: разметка, стили, логика и переводы.
-- `vendor/` — библиотеки (pdf-lib 1.17.1, pdf.js 3.11.174, JSZip 3.10.1, heic2any 0.0.4, libheif-js 1.23.5, docx-preview 0.4.1, SheetJS 0.18.5, fontkit 1.1.1, qpdf-wasm 0.3.1) с их лицензиями.
+- `vendor/` — библиотеки (pdf-lib 1.17.1, pdf.js 3.11.174, JSZip 3.10.1, heic2any 0.0.4, libheif-js 1.23.5, docx-preview 0.4.1, SheetJS 0.18.5, fontkit 1.1.1, qpdf-wasm 0.3.1, pptx-renderer 1.4.0 со встроенными ECharts и JSZip) с их лицензиями.
 - `fonts/` — шрифт Onest (латиница и кириллица).
-- `office.js` — Word → PDF, Excel → PDF, PDF → Word и пароль на PDF. Загружается только когда открыт один из этих инструментов.
-- `fonts/doc/` — шрифты Liberation и Carlito (замена Times New Roman, Arial, Courier New и Calibri) для Word/Excel → PDF.
+- `office.js` — Word → PDF, Excel → PDF, PowerPoint → PDF, PDF → Word и пароль на PDF. Загружается только когда открыт один из этих инструментов.
+- `fonts/doc/` — шрифты Liberation и Carlito (замена Times New Roman, Arial, Courier New и Calibri) для Word, Excel и PowerPoint → PDF.
 - `sw.js` — офлайн-режим: после первого визита сайт открывается и работает без интернета.
 - `manifest.webmanifest`, `icons/` — значок для установки сайта на телефон («На экран Домой»).
 - `_headers` — настройки кэша для Cloudflare Pages.

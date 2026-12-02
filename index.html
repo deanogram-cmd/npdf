@@ -197,7 +197,10 @@ footer{flex:none;display:flex;flex-direction:column;gap:8px;padding:0 max(20px,e
 }
 /* shorter screens: tighter tool list so all tools stay visible */
 @media (min-width:861px) and (max-height:900px){
-  .groups{gap:6px;padding:8px} .glabel{font-size:11px;padding:0 10px 2px} .tool{padding:4px 10px} .tool b{font-size:14px} .gtools{gap:1px}
+  .groups{gap:6px;padding:8px} .glabel{font-size:11px;padding:0 10px 2px} .tool{padding:3px 10px} .tool b{font-size:14px} .gtools{gap:1px}
+}
+@media (min-width:861px) and (max-height:740px){
+  .groups{gap:4px;padding:6px 8px} .glabel{padding:0 10px 1px} .tool{padding:2px 10px} .gtools{gap:0}
 }
 @media (max-width:1100px){ .pbody{grid-template-columns:minmax(0,1fr) 270px} .main{grid-template-columns:220px minmax(0,1fr)} }
 @media (max-width:860px){
@@ -276,6 +279,7 @@ const I = {
   heic:'<path d="M3 4h18v11H3zM3 12l5-4 4 3 3-2 6 4M16 7.5h.01M12 18v3M9.5 19l2.5 2 2.5-2"/>',
   word2pdf:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12l1.3 5 1.7-3.6 1.7 3.6L14 12"/>',
   excel2pdf:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M8.5 11.5l5 6M13.5 11.5l-5 6"/>',
+  ppt2pdf:'<path d="M3 4h18M4.5 4v11h15V4M12 15v3.5M8.5 21l3.5-2.5 3.5 2.5M8 12V9.5M12 12V7.5M16 12v-3"/>',
   pdf2word:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 9h3M8 13h8M8 17h8"/>',
   protect:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
@@ -298,11 +302,12 @@ const TOOLS = {
   alifbo:{n:"Yangi alifbo", s:"Ş Ç Ö Ğ · kirill · imlo", t:"Yangi alifbo, kirill va imlo", d:"Matnni bir vaqtning o'zida yangi o'zbek alifbosiga va kirillga o'giradi hamda imlo xatolarini tuzatadi. Eski lotin yoki kirill matn qabul qilinadi.", kind:"text", run:""},
   word2pdf:{n:"Word → PDF", s:"DOCX hujjatni PDF ga", t:"Word dan PDF ga", d:"Word hujjatini (DOCX) PDF ga aylantiring. Matn, jadvallar, rasmlar va sahifalar tuzilishi saqlanadi.", kind:"docx", run:"PDF ga aylantirish"},
   excel2pdf:{n:"Excel → PDF", s:"Jadvallarni PDF ga", t:"Excel dan PDF ga", d:"Excel jadvalini (XLSX, XLS, ODS, CSV) PDF ga aylantiring. Har bir varaq yangi sahifadan boshlanadi.", kind:"xlsx", run:"PDF ga aylantirish"},
+  ppt2pdf:{n:"PowerPoint → PDF", s:"Taqdimotni PDF ga", t:"PowerPoint dan PDF ga", d:"PowerPoint taqdimotini (PPTX) PDF ga aylantiring. Har bir slayd alohida sahifa bo'ladi.", kind:"pptx", run:"PDF ga aylantirish"},
   pdf2word:{n:"PDF → Word", s:"Tahrirlash uchun DOCX", t:"PDF dan Word ga", d:"PDF dagi matnni tahrirlanadigan Word (DOCX) hujjatiga o'tkazing. Skanerlangan sahifalar rasm sifatida qo'yiladi.", kind:"pdf", run:"Word ga aylantirish"},
   protect:{n:"PDF parol", s:"Parol qo'yish yoki olib tashlash", t:"PDF parol", d:"PDF faylga parol qo'ying yoki parolni bilsangiz, uni olib tashlang. Parol hech qayerga yuborilmaydi.", kind:"pdf", run:"Parol qo'yish"},
   kml:{n:"KML → SHP", s:"Xarita fayllarini aylantirish", t:"KML dan SHP ga", d:"Google Earth KML yoki KMZ faylini GIS dasturlari (QGIS, ArcGIS) uchun shape-fayllarga aylantiring.", kind:"kml", run:"SHP ga aylantirish"}
 };
-const GROUPS = [["Tartib",["merge","split","organize"]],["Konvertatsiya",["img2pdf","pdf2img","heic","word2pdf","excel2pdf","pdf2word"]],["Tahrir",["compress","watermark","numbers","protect"]],["Matn va xarita",["alifbo","kml"]]];
+const GROUPS = [["Tartib",["merge","split","organize"]],["Konvertatsiya",["img2pdf","pdf2img","heic","word2pdf","excel2pdf","ppt2pdf","pdf2word"]],["Tahrir",["compress","watermark","numbers","protect"]],["Matn va xarita",["alifbo","kml"]]];
 
 const S = { tool:"merge", files:[], org:null, result:null, busy:false, msgs:[], tx:{in:"",sample:true,spell:true,out:"",cyr:"",ch:[],pn:0,prev:null}, hasAI:false, pw:{mode:"set"} };
 const $ = s=>document.querySelector(s);
@@ -367,6 +372,8 @@ function optsHTML(k){
       <p class="note">Yangi alifbo: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Qonun 2027-yil 22-aprelda kuchga kiradi.</p>`;
     case "word2pdf": return `<p class="note">Shriftlar o'xshashi bilan almashtiriladi: Times New Roman, Arial, Calibri va boshqalar. Shakllar va diagrammalar chiqmasligi mumkin.</p>
       <p class="note">Eski .doc faylni avval Word'da DOCX qilib saqlang.</p>`;
+    case "ppt2pdf": return `<p class="note">Har bir slayd bitta sahifa bo'ladi. Yashirin slaydlar qo'shilmaydi, animatsiya va video chiqmaydi.</p>
+      <p class="note">Eski .ppt faylni avval PowerPoint'da PPTX qilib saqlang.</p>`;
     case "excel2pdf": return `<div class="field"><label for="xl-or">Sahifa yo'nalishi</label><select id="xl-or"><option value="auto">Avtomatik</option><option value="port">Tik</option><option value="land">Yotiq</option></select></div>
       <label class="opt"><input type="checkbox" id="xl-fit" checked><span><b>Sahifa eniga sig'dirish</b><small>Keng jadval kichraytiriladi</small></span></label>
       <label class="opt"><input type="checkbox" id="xl-grid" checked><span><b>Katakchalar chiziqlari</b><small>Har bir katak atrofida chiziq</small></span></label>
@@ -392,7 +399,7 @@ function renderTool(){
   $("#ttitle").textContent=T.t; $("#tdesc").textContent=T.d;
   $("#opts").innerHTML=optsHTML(S.tool);
   const p=$("#picker"); p.multiple=!!T.multi;
-  p.accept = ({img:"image/jpeg,image/png,image/webp,image/gif,image/bmp",pdf:".pdf,application/pdf",kml:".kml,.kmz",text:".txt,.docx,text/plain",heic:".heic,.heif,image/heic,image/heif,image/heic-sequence,image/heif-sequence",docx:".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document",xlsx:".xlsx,.xlsm,.xls,.ods,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.oasis.opendocument.spreadsheet,text/csv"})[T.kind];
+  p.accept = ({img:"image/jpeg,image/png,image/webp,image/gif,image/bmp",pdf:".pdf,application/pdf",kml:".kml,.kmz",text:".txt,.docx,text/plain",heic:".heic,.heif,image/heic,image/heif,image/heic-sequence,image/heif-sequence",docx:".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document",xlsx:".xlsx,.xlsm,.xls,.ods,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.oasis.opendocument.spreadsheet,text/csv",pptx:".pptx,.ppsx,.pptm,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.slideshow"})[T.kind];
   $("#run").hidden = T.kind==="text";
   const wo=$("#wm-op"); if(wo) wo.addEventListener("input",()=>$("#wm-opv").textContent=wo.value+"%");
   renderFiles(); renderStatus();
@@ -400,10 +407,10 @@ function renderTool(){
 
 /* ---------- files area ---------- */
 function dropHTML(small){
-  const T=TOOLS[S.tool], hc=T.kind==="heic", img=T.kind==="img"||hc, off=T.kind==="docx"||T.kind==="xlsx";
+  const T=TOOLS[S.tool], hc=T.kind==="heic", img=T.kind==="img"||hc, off=T.kind==="docx"||T.kind==="xlsx"||T.kind==="pptx";
   if(small) return `<div class="drop small" data-act="pick" tabindex="0" role="button">${ic("up",18)}<strong>Yana ${img?"rasm":"fayl"} qo'shish</strong><span>yoki shu yerga tashlang</span></div>`;
   return `<div class="drop" data-act="pick" tabindex="0" role="button">${ic(hc?"heic":img?"img2pdf":off?S.tool:"pdf2img",34)}
-    <strong>${hc?"HEIC suratlarni tanlang":img?"Rasmlarni tanlang":T.kind==="docx"?"Word faylni tanlang":T.kind==="xlsx"?"Excel faylni tanlang":(T.multi?"PDF fayllarni tanlang":"PDF faylni tanlang")}</strong>
+    <strong>${hc?"HEIC suratlarni tanlang":img?"Rasmlarni tanlang":T.kind==="docx"?"Word faylni tanlang":T.kind==="xlsx"?"Excel faylni tanlang":T.kind==="pptx"?"PowerPoint faylni tanlang":(T.multi?"PDF fayllarni tanlang":"PDF faylni tanlang")}</strong>
     <span>yoki shu yerga sudrab tashlang</span></div>
     ${hc?"":`<button class="btn ghost samp" type="button" data-act="sample">Namuna fayl bilan sinab ko'rish</button>`}`;
 }
@@ -422,7 +429,7 @@ function renderFiles(){
     </div>`).join("")}</div>${dropHTML(true)}`;
   } else {
     const f=F[0];
-    let html=`<div class="single">${f.map?f.map:f.thumb?`<img src="${f.thumb}" alt="1-sahifa">`:f.kind==="docx"||f.kind==="xlsx"||f.encrypted?`<span class="ph" style="display:grid;place-items:center;color:var(--accent)">${ic(f.encrypted?"protect":f.kind==="docx"?"word2pdf":"excel2pdf",34)}</span>`:`<span class="ph"></span>`}
+    let html=`<div class="single">${f.map?f.map:f.thumb?`<img src="${f.thumb}" alt="1-sahifa">`:f.kind==="docx"||f.kind==="xlsx"||f.kind==="pptx"||f.encrypted?`<span class="ph" style="display:grid;place-items:center;color:var(--accent)">${ic(f.encrypted?"protect":f.kind==="docx"?"word2pdf":f.kind==="pptx"?"ppt2pdf":"excel2pdf",34)}</span>`:`<span class="ph"></span>`}
       <div class="meta"><div class="name" style="font-weight:600;word-break:break-all">${esc(f.name)}</div><div class="sub" style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">${f.sub||fmt(f.size)+" · "+f.pages+" sahifa"}</div></div>
       <button class="btn" type="button" data-act="pick">Boshqa fayl</button></div>`;
     if(S.tool==="organize" && S.org){
@@ -471,15 +478,15 @@ const isImg = f=> /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test
 async function addFiles(list){
   const T=TOOLS[S.tool]; let arr=[...list]; const bad=[]; const added=[];
   const OK={pdf:isPdf,img:isImg,kml:f=>/\.km[lz]$/i.test(f.name),heic:isHeic,text:f=>/\.(txt|docx)$/i.test(f.name)||f.type==="text/plain",
-    docx:f=>/\.docx$/i.test(f.name), xlsx:f=>/\.(xlsx|xlsm|xls|ods|csv)$/i.test(f.name)};
-  arr = arr.filter(f=> OK[T.kind](f) || (bad.push(T.kind==="docx"&&/\.doc$/i.test(f.name) ? f.name+": eski .doc formati qo'llab-quvvatlanmaydi. Uni Word'da DOCX qilib saqlang." : f.name+" (format mos emas)"),false));
+    docx:f=>/\.docx$/i.test(f.name), xlsx:f=>/\.(xlsx|xlsm|xls|ods|csv)$/i.test(f.name), pptx:f=>/\.(pptx|ppsx|pptm)$/i.test(f.name)};
+  arr = arr.filter(f=> OK[T.kind](f) || (bad.push(T.kind==="docx"&&/\.doc$/i.test(f.name) ? f.name+": eski .doc formati qo'llab-quvvatlanmaydi. Uni Word'da DOCX qilib saqlang." : T.kind==="pptx"&&/\.(ppt|pps)$/i.test(f.name) ? f.name+": eski .ppt formati qo'llab-quvvatlanmaydi. Uni PowerPoint'da PPTX qilib saqlang." : f.name+" (format mos emas)"),false));
   if(!T.multi) arr=arr.slice(0,1);
   for(const f of arr){
     if(T.kind==="text"){ try{ S.tx.in=await readTextFile(f); S.tx.sample=false; S.tx.prev=null; }catch(e){ bad.push(f.name+" o'qilmadi."); } continue; }
     if(T.kind==="kml"){ try{ const g=parseKml(await readKml(f)); added.push({id:++uid,kind:"kml",name:f.name,size:f.size,geo:g,map:mapSvg(g),sub:`${fmt(f.size)} · ${g.pt.length} nuqta · ${g.ln.length} chiziq · ${g.pg.length} poligon`}); }catch(e){ bad.push(f.name+": "+(e.message||"o'qilmadi.")); } continue; }
     if(T.kind==="heic"){ added.push({id:++uid,kind:"heic",name:f.name,size:f.size,blob:f}); continue; }
     if(T.kind==="img"){ added.push({id:++uid,kind:"img",name:f.name,size:f.size,blob:f,url:URL.createObjectURL(f)}); continue; }
-    if(T.kind==="docx"||T.kind==="xlsx"){ added.push({id:++uid,kind:T.kind,name:f.name,size:f.size,blob:f,sub:fmt(f.size)+" · "+(T.kind==="docx"?"Word hujjat":"Excel jadval")}); continue; }
+    if(T.kind==="docx"||T.kind==="xlsx"||T.kind==="pptx"){ added.push({id:++uid,kind:T.kind,name:f.name,size:f.size,blob:f,sub:fmt(f.size)+" · "+(T.kind==="docx"?"Word hujjat":T.kind==="pptx"?"PowerPoint taqdimot":"Excel jadval")}); continue; }
     let bytes=null;
     try{
       bytes=await f.arrayBuffer();
@@ -899,23 +906,26 @@ function sampleTexts(){
       l1:"Текст и заголовки",l2:"Нумерованный список",l3:"Таблица с границами",
       rows:[["№","Наименование","Кол-во","Цена"],["1","Бумага A4","10","45 000"],["2","Ручка","25","2 500"],["3","Папка","5","12 000"]],
       sign:"Директор\t______________ А. Каримов", sheet:"Отчёт",
-      xrows:[["№","Товар","Кол-во","Цена","Сумма"],[1,"Бумага A4",10,45000,450000],[2,"Ручка",25,2500,62500],[3,"Папка",5,12000,60000],[4,"Степлер",3,38000,114000],[5,"Скрепки",12,4000,48000],["","Итого","","",734500]]}
+      xrows:[["№","Товар","Кол-во","Цена","Сумма"],[1,"Бумага A4",10,45000,450000],[2,"Ручка",25,2500,62500],[3,"Папка",5,12000,60000],[4,"Степлер",3,38000,114000],[5,"Скрепки",12,4000,48000],["","Итого","","",734500]],
+      ps:"Пример презентации",psub:"PowerPoint → PDF · NPDF",ph:"Что сохраняется",pb:"Текст и заголовки\nСписки\nФигуры и цвета\nТаблицы",pt:"Таблица",pnote:"Файл никуда не отправляется: всё делается в браузере."}
     : {org:"“NAMUNA” MChJ",city:"Toshkent sh.",date:"27.11.2026",title:"XIZMAT XATI",
       p1:"Ushbu hujjat NPDF saytidagi Word → PDF vositasini sinash uchun yaratilgan. Unda sarlavha, xatboshilar, ro'yxat va jadval bor. Natijada matn, shriftlar va jadval chegaralari saqlanishi kerak.",
       p2:"Aylantirish brauzerning o'zida bajariladi: fayl hech qayerga yuborilmaydi, sayt esa internetsiz ham ishlaydi.",
       l1:"Matn va sarlavhalar",l2:"Raqamlangan ro'yxat",l3:"Chegarali jadval",
       rows:[["№","Nomi","Soni","Narxi"],["1","Qog'oz A4","10","45 000"],["2","Ruchka","25","2 500"],["3","Papka","5","12 000"]],
       sign:"Direktor\t______________ A. Karimov", sheet:"Hisobot",
-      xrows:[["№","Mahsulot","Soni","Narxi","Summa"],[1,"Qog'oz A4",10,45000,450000],[2,"Ruchka",25,2500,62500],[3,"Papka",5,12000,60000],[4,"Stepler",3,38000,114000],[5,"Skrepka",12,4000,48000],["","Jami","","",734500]]};
+      xrows:[["№","Mahsulot","Soni","Narxi","Summa"],[1,"Qog'oz A4",10,45000,450000],[2,"Ruchka",25,2500,62500],[3,"Papka",5,12000,60000],[4,"Stepler",3,38000,114000],[5,"Skrepka",12,4000,48000],["","Jami","","",734500]],
+      ps:"Namuna taqdimot",psub:"PowerPoint → PDF · NPDF",ph:"Nima saqlanadi",pb:"Matn va sarlavhalar\nRo'yxatlar\nShakllar va ranglar\nJadvallar",pt:"Jadval",pnote:"Fayl hech qayerga yuborilmaydi: hammasi brauzerda bajariladi."};
   if(LANG==="uzc"){ const cy=x=>typeof x==="string"?toCyrUI(x):x; for(const k of Object.keys(t)) t[k]=Array.isArray(t[k])?t[k].map(r=>r.map(cy)):cy(t[k]); t.org="«НАМУНА» МЧЖ"; }
   return t;
 }
 async function loadSample(){
   const T=TOOLS[S.tool];
-  if(S.tool==="word2pdf"||S.tool==="pdf2word"||S.tool==="excel2pdf"){
+  if(S.tool==="word2pdf"||S.tool==="pdf2word"||S.tool==="excel2pdf"||S.tool==="ppt2pdf"){
     S.msgs=[]; S.progress="Namuna tayyorlanmoqda…"; renderStatus();
     try{
       const O=await office(), t=sampleTexts();
+      if(S.tool==="ppt2pdf"){ const b=await O.samplePptx(t); S.progress=null; return addFiles([new File([b],FN("namuna-taqdimot")+".pptx",{type:"application/vnd.openxmlformats-officedocument.presentationml.presentation"})]); }
       if(S.tool==="excel2pdf"){ const b=await O.sampleXlsx({rows:t.xrows,sheet:t.sheet}); S.progress=null; return addFiles([new File([b],FN("namuna-jadval")+".xlsx",{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})]); }
       const d=new File([await O.sampleDocx(t)],FN("namuna-xat")+".docx",{type:DOCX_MIME});
       if(S.tool==="word2pdf"){ S.progress=null; return addFiles([d]); }
@@ -1164,6 +1174,10 @@ RUN.excel2pdf = async function(prog){
   const r=await O.xlsxToPdf(f.blob,{orient:val("xl-or")||"auto",fit:!!($("#xl-fit")||{}).checked,grid:!!($("#xl-grid")||{}).checked},prog);
   return {name:base(f.name)+".pdf",blob:pdfBlob(r.bytes),note:r.pages+" sahifa"};
 };
+RUN.ppt2pdf = async function(prog){
+  const O=await office(), f=S.files[0]; const r=await O.pptxToPdf(f.blob,prog);
+  return {name:base(f.name)+".pdf",blob:pdfBlob(r.bytes),note:r.pages+" slayd"};
+};
 RUN.pdf2word = async function(prog){
   const O=await office(), f=S.files[0]; if(f.encrypted) throw new Error(encMsg(f.name));
   const r=await O.pdfToDocx(f.bytes,prog);
@@ -1276,6 +1290,11 @@ const RU = {
   "Word hujjatini (DOCX) PDF ga aylantiring. Matn, jadvallar, rasmlar va sahifalar tuzilishi saqlanadi.":"Преобразуйте документ Word (DOCX) в PDF. Сохраняются текст, таблицы, картинки и разбивка на страницы.",
   "PDF ga aylantirish":"Преобразовать в PDF",
   "Jadvallarni PDF ga":"Таблицы в PDF","Excel dan PDF ga":"Excel в PDF",
+  "Taqdimotni PDF ga":"Презентации в PDF","PowerPoint dan PDF ga":"PowerPoint в PDF",
+  "PowerPoint taqdimotini (PPTX) PDF ga aylantiring. Har bir slayd alohida sahifa bo'ladi.":"Преобразуйте презентацию PowerPoint (PPTX) в PDF. Каждый слайд станет отдельной страницей.",
+  "Har bir slayd bitta sahifa bo'ladi. Yashirin slaydlar qo'shilmaydi, animatsiya va video chiqmaydi.":"Каждый слайд станет одной страницей. Скрытые слайды не попадут в PDF, анимация и видео не переносятся.",
+  "Eski .ppt faylni avval PowerPoint'da PPTX qilib saqlang.":"Старый файл .ppt сначала сохраните в PowerPoint как PPTX.",
+  "PowerPoint faylni tanlang":"Выберите файл PowerPoint","Taqdimot o'qilmoqda…":"Читаем презентацию…","Taqdimotda slayd topilmadi.":"В презентации не найдено слайдов.",
   "Excel jadvalini (XLSX, XLS, ODS, CSV) PDF ga aylantiring. Har bir varaq yangi sahifadan boshlanadi.":"Преобразуйте таблицу Excel (XLSX, XLS, ODS, CSV) в PDF. Каждый лист начинается с новой страницы.",
   "Tahrirlash uchun DOCX":"DOCX для правки","PDF dan Word ga":"PDF в Word",
   "PDF dagi matnni tahrirlanadigan Word (DOCX) hujjatiga o'tkazing. Skanerlangan sahifalar rasm sifatida qo'yiladi.":"Перенесите текст из PDF в редактируемый документ Word (DOCX). Сканированные страницы вставляются картинками.",
@@ -1309,7 +1328,7 @@ const RU = {
   "Qurilma xotirasi yetmadi. Kamroq yoki kichikroq fayllar bilan qayta urinib ko'ring.":"Не хватило памяти устройства. Попробуйте взять меньше файлов или файлы поменьше."
 };
 const FN_RU = {"heic-jpg":"heic-jpg","birlashtirilgan":"объединённый","sahifalar":"страницы","ajratilgan":"извлечённые","tartiblangan":"упорядоченный","rasmlar":"картинки","siqilgan":"сжатый","belgili":"с-водяным-знаком","raqamli":"с-номерами",
-  "namuna-hisobot":"пример-отчёт","namuna-ilova":"пример-приложение","namuna-hujjat":"пример-документ","namuna-rasm":"пример-картинка","namuna-xarita":"пример-карта","namuna-xat":"пример-письмо","namuna-jadval":"пример-таблица","himoyalangan":"защищённый","parolsiz":"без-пароля"};
+  "namuna-hisobot":"пример-отчёт","namuna-ilova":"пример-приложение","namuna-hujjat":"пример-документ","namuna-rasm":"пример-картинка","namuna-xarita":"пример-карта","namuna-xat":"пример-письмо","namuna-jadval":"пример-таблица","namuna-taqdimot":"пример-презентация","himoyalangan":"защищённый","parolsiz":"без-пароля"};
 function FN(w){ return LANG==="ru" ? (FN_RU[w]||w) : LANG==="uzc" ? (w==="heic-jpg"?w:new2cyr(lat2new(w))) : w; }
 const RU_RX = [
   [/^Sahifa (\d+) \/ (\d+)$/, "Страница $1 / $2"],
@@ -1342,6 +1361,9 @@ const RU_RX = [
   [/^Parol qo'yib bo'lmadi\.(.*)$/, "Не удалось поставить пароль.$1"],
   [/^Parolni olib tashlab bo'lmadi\.(.*)$/, "Не удалось снять пароль.$1"],
   [/^Sahifa (\d+) \/ (\d+) · rasm$/, "Страница $1 / $2 · картинка"],
+  [/^Slayd (\d+) \/ (\d+)$/, "Слайд $1 / $2"],
+  [/^(.+): eski \.ppt formati qo'llab-quvvatlanmaydi\. Uni PowerPoint'da PPTX qilib saqlang\.$/, "$1: старый формат .ppt не поддерживается. Сохраните файл в PowerPoint как PPTX."],
+  [/^(.+) ochilmadi\. Fayl buzilgan yoki PPTX formatida emas\.$/, "$1 не открылся. Файл повреждён или это не PPTX."],
   [/^Fayllar katta \((.+)\)\. Telefonda 300 MB dan og'ir fayllar bilan brauzer yopilib qolishi mumkin\. Imkon bo'lsa, kompyuterda ishlang yoki fayllarni qismlarga bo'ling\.$/, m=>"Файлы большие ("+ruSize(m[1])+"). На телефоне с файлами тяжелее 300 МБ браузер может закрыться. Если можно, работайте на компьютере или разделите файлы на части."]
 ];
 function ruSize(x){ return x.replace(/ GB$/," ГБ").replace(/ MB$/," МБ").replace(/ KB$/," КБ"); }
@@ -1354,11 +1376,12 @@ const RU_PART = [
   [/konvertor yuklanmadi \(internetni tekshiring\)/g, "конвертер не загрузился (проверьте интернет)"],[/skript yuklanmadi/g, "скрипт не загрузился"],
   [/\bbrauzer:/g, "браузер:"],[/(\d) B\b/g, "$1 Б"],[/(\d) KB\b/g, "$1 КБ"],[/(\d) MB\b/g, "$1 МБ"],[/(\d) GB\b/g, "$1 ГБ"],[/(\d) mm\b/g, "$1 мм"],[/(\d) pt\b/g, "$1 пт"],
   [/dekodlash xatosi/g, "ошибка декодирования"],[/(\d+) ta skan sahifa rasm sifatida/g, "сканов вставлено картинками: $1"],
+  [/(\d+) slayd\b/g, (m,n)=>{ const a=n%10, b=n%100; return n+" "+(a===1&&b!==11?"слайд":a>=2&&a<=4&&(b<10||b>=20)?"слайда":"слайдов"); }],[/PowerPoint taqdimot\b/g, "презентация PowerPoint"],
   [/Word hujjat\b/g, "документ Word"],[/Excel jadval\b/g, "таблица Excel"],[/parol bilan himoyalangan/g, "защищён паролем"],
   [/\(internetni tekshiring\)/g, "(проверьте интернет)"],[/shrift yuklanmadi/g, "шрифт не загрузился"],[/fayl ichida rasm topilmadi/g, "в файле нет картинки"],[/Rasm yaratilmadi/g, "картинка не создана"]
 ];
 const CY_FIX = {"MAXFIY":"МАХФИЙ","Konvertatsiya":"Конвертация","Yangi alifbo: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Qonun 2027-yil 22-aprelda kuchga kiradi.":"Янги алифбо: sh → ş, ch → ç, oʻ → ö, gʻ → ğ. Қонун 2027 йил 22 апрелда кучга киради.","Ş Ç Ö Ğ · kirill · imlo":"Ş Ç Ö Ğ · кирилл · имло","Til":"Тил"};
-const KEEP = /(https?:\/\/\S+|[\w.-]+\.(?:pdf|jpe?g|png|zip|heic|heif|kml|kmz|shp|shx|dbf|prj|cpg|txt|docx|webp)\b|\.(?:shp|shx|dbf|prj|cpg|txt|doc|docx|xlsx|xls|ods|csv)\b|[\wŞÇÖĞşçöğ]*[ŞÇÖĞşçöğ][\wŞÇÖĞşçöğ]*|\b[A-Z][A-Z0-9]+(?:[:.]\d+)?|\b(?:iPhone|iPad|Google|Earth|Claude|QGIS|ArcGIS|Telegram|NPDF|shape|Ctrl\+C|KB|MB|GB|Word|Excel|Times New Roman|Arial|Calibri)\b|\b(?:sh|ch|oʻ|gʻ)(?= →))/g;
+const KEEP = /(https?:\/\/\S+|[\w.-]+\.(?:pdf|jpe?g|png|zip|heic|heif|kml|kmz|shp|shx|dbf|prj|cpg|txt|docx|webp|pptx|ppsx|pptm)\b|\.(?:shp|shx|dbf|prj|cpg|txt|doc|docx|xlsx|xls|ods|csv|ppt|pptx|ppsx)\b|[\wŞÇÖĞşçöğ]*[ŞÇÖĞşçöğ][\wŞÇÖĞşçöğ]*|\b[A-Z][A-Z0-9]+(?:[:.]\d+)?|\b(?:iPhone|iPad|Google|Earth|Claude|QGIS|ArcGIS|Telegram|NPDF|shape|Ctrl\+C|KB|MB|GB|PowerPoint|Word|Excel|Times New Roman|Arial|Calibri)\b|\b(?:sh|ch|oʻ|gʻ)(?= →))/g;
 function toCyrUI(t){
   if(CY_FIX[t.trim()]) return t.replace(t.trim(),CY_FIX[t.trim()]);
   let o="", last=0;

@@ -1,8 +1,8 @@
 /* NPDF service worker: the site keeps working without internet.
    The page (index.html) is fetched from the network first, so updates arrive by themselves.
-   Libraries and fonts are served from the cache. If you replace a file in vendor/ or fonts/,
+   Libraries, fonts and office.js are served from the cache. If you change office.js or a file in vendor/ or fonts/,
    change VERSION below so every visitor downloads the new copy. */
-const VERSION = "npdf-2026-11-27";
+const VERSION = "npdf-2026-12-02";
 const CORE = [
   "./",
   "manifest.webmanifest",
